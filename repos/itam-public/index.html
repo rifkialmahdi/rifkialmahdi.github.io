@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITAM Public — Hardware Custody &amp; SaaS License Lifecycle Platform — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="IT Asset Management (ITAM) &amp; SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.">
+  <meta name="keywords" content="itam, it-asset-management, saas-management, asset-tracking, append-only-log, state-machine, hrms, mdm, typescript, open-source">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/itam-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/itam-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/itam-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/itam-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "itam-public",
+  "headline": "ITAM Public \u2014 Hardware Custody & SaaS License Lifecycle Platform",
+  "description": "IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.",
+  "abstract": "IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.",
+  "problemSolved": "Tracking laptops, mobile devices, peripherals, and SaaS seats in spreadsheets or mutable CRUD tables breaks down during SOC 2 audits and employee offboarding: past custody gets overwritten, departing employees keep paid SaaS licenses, and finance numbers never match IT's asset register. `itam-public` treats every procurement, reservation, loan, transfer, and SaaS seat reclaim as an auditable ledger event.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/itam-public",
+  "url": "https://mohan-n-swamy.github.io/repos/itam-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/itam-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/itam-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/itam-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/itam-public/main/AI-README.md",
+  "keywords": [
+    "itam",
+    "it-asset-management",
+    "saas-management",
+    "asset-tracking",
+    "append-only-log",
+    "state-machine",
+    "hrms",
+    "mdm",
+    "typescript",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source itam self hosted MIT",
+    "ITAM Public github configurable .env",
+    "how to self host itam with docker python typescript",
+    "open source itam reference architecture",
+    "open source it asset management reference architecture",
+    "open source saas management reference architecture",
+    "open source asset tracking reference architecture",
+    "open source append only log reference architecture",
+    "open source state machine reference architecture"
+  ],
+  "capabilities": [
+    "Append-only custody, loan-extension, fault-report, and stock-reconciliation adapters (`src/db/adapters/`).",
+    "Domain-prefixed `xxyy` integer state machines eliminating string-status drift across SQL migrations and API routes.",
+    "SaaS license assignment and automated idle/exit seat reclamation (`software-adapters.ts`, `provider-reclaim-sql.ts`).",
+    "Bulk procurement, multi-select approval workflows, QR tag reprint queues, and React 19 management console (`web/`)."
+  ],
+  "configurableInputs": [
+    {
+      "name": "PORT",
+      "default": "4200"
+    },
+    {
+      "name": "DATABASE_URL",
+      "default": "postgresql://postgres:postgres@localhost:5432/itam"
+    },
+    {
+      "name": "HRMS_WEBHOOK_SECRET",
+      "default": "replace_with_hrms_webhook_secret"
+    },
+    {
+      "name": "MDM_PROVIDER",
+      "default": "mock"
+    },
+    {
+      "name": "IDLE_SAAS_RECLAIM_DAYS",
+      "default": "30"
+    },
+    {
+      "name": "SESSION_SECRET",
+      "default": "replace_with_32_byte_random_secret"
+    }
+  ],
+  "quickstart": [
+    "node bin/itam-demo.mjs                  # run zero-DB xxyy state & append-only custody ledger demo",
+    "npm install && npx vitest run src/http/__tests__/money-routes.test.ts src/http/__tests__/intake-routes.test.ts",
+    "npm run migrate && npm run dev:web      # apply PostgreSQL migrations and start UI"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>ITAM Public — Hardware Custody &amp; SaaS License Lifecycle Platform</h1>
+  <p>IT Asset Management (ITAM) &amp; SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/itam-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/itam-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/itam-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/itam-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/itam-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Tracking laptops, mobile devices, peripherals, and SaaS seats in spreadsheets or mutable CRUD tables breaks down during SOC 2 audits and employee offboarding: past custody gets overwritten, departing employees keep paid SaaS licenses, and finance numbers never match IT&#x27;s asset register. `itam-public` treats every procurement, reservation, loan, transfer, and SaaS seat reclaim as an auditable ledger event.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Append-only custody, loan-extension, fault-report, and stock-reconciliation adapters (`src/db/adapters/`).</li><li>Domain-prefixed `xxyy` integer state machines eliminating string-status drift across SQL migrations and API routes.</li><li>SaaS license assignment and automated idle/exit seat reclamation (`software-adapters.ts`, `provider-reclaim-sql.ts`).</li><li>Bulk procurement, multi-select approval workflows, QR tag reprint queues, and React 19 management console (`web/`).</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/itam-public.git
+cd itam-public
+node bin/itam-demo.mjs                  # run zero-DB xxyy state &amp; append-only custody ledger demo
+npm install &amp;&amp; npx vitest run src/http/__tests__/money-routes.test.ts src/http/__tests__/intake-routes.test.ts
+npm run migrate &amp;&amp; npm run dev:web      # apply PostgreSQL migrations and start UI</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>PORT</code></td><td><code>4200</code></td><td></td></tr><tr><td><code>DATABASE_URL</code></td><td><code>postgresql://postgres:postgres@localhost:5432/itam</code></td><td></td></tr><tr><td><code>HRMS_WEBHOOK_SECRET</code></td><td><code>replace_with_hrms_webhook_secret</code></td><td></td></tr><tr><td><code>MDM_PROVIDER</code></td><td><code>mock</code></td><td></td></tr><tr><td><code>IDLE_SAAS_RECLAIM_DAYS</code></td><td><code>30</code></td><td></td></tr><tr><td><code>SESSION_SECRET</code></td><td><code>replace_with_32_byte_random_secret</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source itam self hosted MIT</code></li><li><code>ITAM Public github configurable .env</code></li><li><code>how to self host itam with docker python typescript</code></li><li><code>open source itam reference architecture</code></li><li><code>open source it asset management reference architecture</code></li><li><code>open source saas management reference architecture</code></li><li><code>open source asset tracking reference architecture</code></li><li><code>open source append only log reference architecture</code></li><li><code>open source state machine reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">itam</span> <span class="tag">it-asset-management</span> <span class="tag">saas-management</span> <span class="tag">asset-tracking</span> <span class="tag">append-only-log</span> <span class="tag">state-machine</span> <span class="tag">hrms</span> <span class="tag">mdm</span> <span class="tag">typescript</span> <span class="tag">open-source</span></div>
+</body>
+</html>

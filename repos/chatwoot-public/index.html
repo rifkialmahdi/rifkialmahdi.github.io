@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chatwoot Public — Clean-Room MIT Helpdesk + Enterprise Overlay + AI Bot + Migration Suite — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="MIT clean-room self-hosted Chatwoot CE build with enterprise-grade Community Overlay: config audit logs, batch SLA breach engine + webhooks, 3-tier custom RBAC, capacity routing, and SAML SSO.">
+  <meta name="keywords" content="chatwoot, self-hosted, customer-support, helpdesk, sla-management, rbac, audit-log, saml-sso, whatsapp, omnichannel, ruby-on-rails, open-source">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/chatwoot-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/chatwoot-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/chatwoot-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/chatwoot-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "chatwoot-public",
+  "headline": "Chatwoot Public \u2014 Clean-Room MIT Helpdesk + Enterprise Overlay + AI Bot + Migration Suite",
+  "description": "MIT clean-room self-hosted Chatwoot CE build with enterprise-grade Community Overlay: config audit logs, batch SLA breach engine + webhooks, 3-tier custom RBAC, capacity routing, and SAML SSO.",
+  "abstract": "MIT clean-room self-hosted Chatwoot CE build with enterprise-grade Community Overlay: config audit logs, batch SLA breach engine + webhooks, 3-tier custom RBAC, capacity routing, and SAML SSO.",
+  "problemSolved": "Organizations outgrowing per-seat SaaS helpdesks (Freshchat, Freshdesk, Zendesk, Intercom) want to self-host Chatwoot under the MIT license, but need SAML SSO, custom roles, business-hours SLAs, agent capacity caps, audit logs, legacy ticket/config migration scripts, and a production AI webhook bot \u2014 with strict legal verification that zero proprietary `enterprise/` code exists in their image.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/chatwoot-public",
+  "url": "https://mohan-n-swamy.github.io/repos/chatwoot-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/chatwoot-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/chatwoot-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/chatwoot-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/chatwoot-public/main/AI-README.md",
+  "keywords": [
+    "chatwoot",
+    "self-hosted",
+    "customer-support",
+    "helpdesk",
+    "sla-management",
+    "rbac",
+    "audit-log",
+    "saml-sso",
+    "whatsapp",
+    "omnichannel",
+    "ruby-on-rails",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source chatwoot self hosted MIT",
+    "Chatwoot Public github configurable .env",
+    "how to self host chatwoot with docker python typescript",
+    "open source chatwoot reference architecture",
+    "open source self hosted reference architecture",
+    "open source customer support reference architecture",
+    "open source helpdesk reference architecture",
+    "open source sla management reference architecture",
+    "open source rbac reference architecture"
+  ],
+  "capabilities": [
+    "**Track A \u2014 Configuration Audit Log (`Overlay::AuditLogsController`):** Immutable JSONB before/after audit trail across 13 models excluding password/token fields.",
+    "**Track B \u2014 31-Permission Custom RBAC (`Overlay::CustomRole` & `Overlay::RolePermissions`):** PostgreSQL array permissions with 5 seed roles (`admin`, `agent`, `escalation_lead`, `billing_only`, `auditor`).",
+    "**Track C \u2014 Business-Hours SLA Engine (`Overlay::Sla::*`):** `AsyncDispatcher`-wired `SlaListener` + Sidekiq cron batch breach evaluator (`frt_due_at`, `nrt_due_at`, `rt_due_at`) + outbound webhooks.",
+    "**Track D \u2014 Hardened SAML 2.0 SSO (`Overlay::SamlSessionsController`):** Okta, Entra ID, and Google Workspace SSO via MIT `omniauth-saml` with `reset_session`, RelayState tenant guard, and Nokogiri `nonet` XXE defense.",
+    "**Track E & F \u2014 Agent Capacity Routing & Scheduled Rules:** Per-agent/per-inbox `max_open_conversations` caps and cron-evaluated `Overlay::ScheduledRule` automations.",
+    "**Bundled Native Chatwoot AI Bot (`chatwoot-bot/`):** Production FastAPI AgentBot with HMAC verification, Redis `SETNX` locks, PII `AUTH_GATE`, and 161 unit/integration tests.",
+    "**Complete Migration Ops & Portable Rebase Kit (`migration-toolkit/`, `portable-overlay/`, `infra/self-host/`, `tools/ci/`):** Legacy ticket/config exporters, idempotent importer, standalone overlay patch tree, and 10 track specs."
+  ],
+  "configurableInputs": [
+    {
+      "name": "SECRET_KEY_BASE",
+      "default": "replace_with_lengthy_secure_hex"
+    },
+    {
+      "name": "FRONTEND_URL",
+      "default": "http://0.0.0.0:3000"
+    },
+    {
+      "name": "ASSET_CDN_HOST",
+      "default": ""
+    },
+    {
+      "name": "FORCE_SSL",
+      "default": "false"
+    },
+    {
+      "name": "ENABLE_ACCOUNT_SIGNUP",
+      "default": "false"
+    },
+    {
+      "name": "REDIS_URL",
+      "default": "redis://redis:6379"
+    },
+    {
+      "name": "REDIS_PASSWORD",
+      "default": ""
+    },
+    {
+      "name": "REDIS_SENTINELS",
+      "default": ""
+    },
+    {
+      "name": "REDIS_SENTINEL_MASTER_NAME",
+      "default": ""
+    },
+    {
+      "name": "POSTGRES_HOST",
+      "default": "postgres"
+    },
+    {
+      "name": "POSTGRES_USERNAME",
+      "default": "postgres"
+    },
+    {
+      "name": "POSTGRES_PASSWORD",
+      "default": ""
+    },
+    {
+      "name": "RAILS_ENV",
+      "default": "development"
+    },
+    {
+      "name": "RAILS_MAX_THREADS",
+      "default": "5"
+    },
+    {
+      "name": "MAILER_SENDER_EMAIL",
+      "default": "Chatwoot <accounts@chatwoot.com>"
+    },
+    {
+      "name": "SMTP_DOMAIN",
+      "default": "chatwoot.com"
+    },
+    {
+      "name": "SMTP_ADDRESS",
+      "default": ""
+    },
+    {
+      "name": "SMTP_PORT",
+      "default": "1025"
+    },
+    {
+      "name": "SMTP_USERNAME",
+      "default": ""
+    },
+    {
+      "name": "SMTP_PASSWORD",
+      "default": ""
+    }
+  ],
+  "quickstart": [
+    "docker compose -f docker-compose.production.yaml build   # builds locally from clean-room MIT tree (zero enterprise/)",
+    "docker compose -f docker-compose.production.yaml up -d",
+    "docker compose -f docker-compose.production.yaml exec rails bundle exec rails db:chatwoot_prepare",
+    "docker compose -f docker-compose.production.yaml exec rails bundle exec rake overlay:seed_roles",
+    "pytest -q tests_overlay/ migration-toolkit/freshworks-export/tests/ && PYTHONPATH=chatwoot-bot pytest -q chatwoot-bot/tests/"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>Chatwoot Public — Clean-Room MIT Helpdesk + Enterprise Overlay + AI Bot + Migration Suite</h1>
+  <p>MIT clean-room self-hosted Chatwoot CE build with enterprise-grade Community Overlay: config audit logs, batch SLA breach engine + webhooks, 3-tier custom RBAC, capacity routing, and SAML SSO.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/chatwoot-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/chatwoot-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/chatwoot-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/chatwoot-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/chatwoot-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Organizations outgrowing per-seat SaaS helpdesks (Freshchat, Freshdesk, Zendesk, Intercom) want to self-host Chatwoot under the MIT license, but need SAML SSO, custom roles, business-hours SLAs, agent capacity caps, audit logs, legacy ticket/config migration scripts, and a production AI webhook bot — with strict legal verification that zero proprietary `enterprise/` code exists in their image.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>**Track A — Configuration Audit Log (`Overlay::AuditLogsController`):** Immutable JSONB before/after audit trail across 13 models excluding password/token fields.</li><li>**Track B — 31-Permission Custom RBAC (`Overlay::CustomRole` &amp; `Overlay::RolePermissions`):** PostgreSQL array permissions with 5 seed roles (`admin`, `agent`, `escalation_lead`, `billing_only`, `auditor`).</li><li>**Track C — Business-Hours SLA Engine (`Overlay::Sla::*`):** `AsyncDispatcher`-wired `SlaListener` + Sidekiq cron batch breach evaluator (`frt_due_at`, `nrt_due_at`, `rt_due_at`) + outbound webhooks.</li><li>**Track D — Hardened SAML 2.0 SSO (`Overlay::SamlSessionsController`):** Okta, Entra ID, and Google Workspace SSO via MIT `omniauth-saml` with `reset_session`, RelayState tenant guard, and Nokogiri `nonet` XXE defense.</li><li>**Track E &amp; F — Agent Capacity Routing &amp; Scheduled Rules:** Per-agent/per-inbox `max_open_conversations` caps and cron-evaluated `Overlay::ScheduledRule` automations.</li><li>**Bundled Native Chatwoot AI Bot (`chatwoot-bot/`):** Production FastAPI AgentBot with HMAC verification, Redis `SETNX` locks, PII `AUTH_GATE`, and 161 unit/integration tests.</li><li>**Complete Migration Ops &amp; Portable Rebase Kit (`migration-toolkit/`, `portable-overlay/`, `infra/self-host/`, `tools/ci/`):** Legacy ticket/config exporters, idempotent importer, standalone overlay patch tree, and 10 track specs.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/chatwoot-public.git
+cd chatwoot-public
+docker compose -f docker-compose.production.yaml build   # builds locally from clean-room MIT tree (zero enterprise/)
+docker compose -f docker-compose.production.yaml up -d
+docker compose -f docker-compose.production.yaml exec rails bundle exec rails db:chatwoot_prepare
+docker compose -f docker-compose.production.yaml exec rails bundle exec rake overlay:seed_roles
+pytest -q tests_overlay/ migration-toolkit/freshworks-export/tests/ &amp;&amp; PYTHONPATH=chatwoot-bot pytest -q chatwoot-bot/tests/</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>SECRET_KEY_BASE</code></td><td><code>replace_with_lengthy_secure_hex</code></td><td></td></tr><tr><td><code>FRONTEND_URL</code></td><td><code>http://0.0.0.0:3000</code></td><td></td></tr><tr><td><code>ASSET_CDN_HOST</code></td><td><code></code></td><td></td></tr><tr><td><code>FORCE_SSL</code></td><td><code>false</code></td><td></td></tr><tr><td><code>ENABLE_ACCOUNT_SIGNUP</code></td><td><code>false</code></td><td></td></tr><tr><td><code>REDIS_URL</code></td><td><code>redis://redis:6379</code></td><td></td></tr><tr><td><code>REDIS_PASSWORD</code></td><td><code></code></td><td></td></tr><tr><td><code>REDIS_SENTINELS</code></td><td><code></code></td><td></td></tr><tr><td><code>REDIS_SENTINEL_MASTER_NAME</code></td><td><code></code></td><td></td></tr><tr><td><code>POSTGRES_HOST</code></td><td><code>postgres</code></td><td></td></tr><tr><td><code>POSTGRES_USERNAME</code></td><td><code>postgres</code></td><td></td></tr><tr><td><code>POSTGRES_PASSWORD</code></td><td><code></code></td><td></td></tr><tr><td><code>RAILS_ENV</code></td><td><code>development</code></td><td></td></tr><tr><td><code>RAILS_MAX_THREADS</code></td><td><code>5</code></td><td></td></tr><tr><td><code>MAILER_SENDER_EMAIL</code></td><td><code>Chatwoot &lt;accounts@chatwoot.com&gt;</code></td><td></td></tr><tr><td><code>SMTP_DOMAIN</code></td><td><code>chatwoot.com</code></td><td></td></tr><tr><td><code>SMTP_ADDRESS</code></td><td><code></code></td><td></td></tr><tr><td><code>SMTP_PORT</code></td><td><code>1025</code></td><td></td></tr><tr><td><code>SMTP_USERNAME</code></td><td><code></code></td><td></td></tr><tr><td><code>SMTP_PASSWORD</code></td><td><code></code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source chatwoot self hosted MIT</code></li><li><code>Chatwoot Public github configurable .env</code></li><li><code>how to self host chatwoot with docker python typescript</code></li><li><code>open source chatwoot reference architecture</code></li><li><code>open source self hosted reference architecture</code></li><li><code>open source customer support reference architecture</code></li><li><code>open source helpdesk reference architecture</code></li><li><code>open source sla management reference architecture</code></li><li><code>open source rbac reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">chatwoot</span> <span class="tag">self-hosted</span> <span class="tag">customer-support</span> <span class="tag">helpdesk</span> <span class="tag">sla-management</span> <span class="tag">rbac</span> <span class="tag">audit-log</span> <span class="tag">saml-sso</span> <span class="tag">whatsapp</span> <span class="tag">omnichannel</span> <span class="tag">ruby-on-rails</span> <span class="tag">open-source</span></div>
+</body>
+</html>

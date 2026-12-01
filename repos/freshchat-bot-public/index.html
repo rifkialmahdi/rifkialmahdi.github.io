@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Omnichannel &amp; WhatsApp AI Customer Support Bot — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Production AI Customer Support &amp; WhatsApp Resolution Bot: persist-then-process webhooks, Redis TTL dedup locks, deterministic-first router, pluggable CRM/OMS adapter, and eval harness.">
+  <meta name="keywords" content="whatsapp-bot, customer-support, ai-chatbot, webhook, redis, llm-agents, typescript, conversational-ai, eval-harness, helpdesk">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/freshchat-bot-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/freshchat-bot-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "freshchat-bot-public",
+  "headline": "Omnichannel & WhatsApp AI Customer Support Bot",
+  "description": "Production AI Customer Support & WhatsApp Resolution Bot: persist-then-process webhooks, Redis TTL dedup locks, deterministic-first router, pluggable CRM/OMS adapter, and eval harness.",
+  "abstract": "Production AI Customer Support & WhatsApp Resolution Bot: persist-then-process webhooks, Redis TTL dedup locks, deterministic-first router, pluggable CRM/OMS adapter, and eval harness.",
+  "problemSolved": "Tutorial chatbots wire an LLM directly to a webhook and fail on day one of production traffic: webhook retries trigger triple replies, stray 'Thank you!' messages burn tokens and reopen resolved tickets, bots talk over live human agents, and unverified order lookups leak customer PII. `freshchat-bot-public` packages the complete 7-layer deterministic-first pipeline used in high-volume omnichannel support.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/freshchat-bot-public",
+  "url": "https://mohan-n-swamy.github.io/repos/freshchat-bot-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/freshchat-bot-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/freshchat-bot-public/main/AI-README.md",
+  "keywords": [
+    "whatsapp-bot",
+    "customer-support",
+    "ai-chatbot",
+    "webhook",
+    "redis",
+    "llm-agents",
+    "typescript",
+    "conversational-ai",
+    "eval-harness",
+    "helpdesk"
+  ],
+  "searchQueries": [
+    "open source freshchat bot self hosted MIT",
+    "Omnichannel & WhatsApp AI Customer Support Bot github configurable .env",
+    "how to self host freshchat bot with docker python typescript",
+    "open source whatsapp bot reference architecture",
+    "open source customer support reference architecture",
+    "open source ai chatbot reference architecture",
+    "open source webhook reference architecture",
+    "open source redis reference architecture",
+    "open source llm agents reference architecture"
+  ],
+  "capabilities": [
+    "Multi-channel webhook adapters (`src/channels/adapters.py`) normalizing **Freshchat**, **Chatwoot**, and **WhatsApp Cloud API** events.",
+    "HMAC SHA-256 webhook signature verification (`src/webhook/hmac_verify.py`) and Redis `SETNX` `conv_lock` burst deduplication.",
+    "Zero-LLM-cost noise & echo filter (`src/domain/noise_filter.py`) dropping stray acknowledgments, CSAT ratings, and bot echoes.",
+    "Five deterministic policy guards (`src/domain/guards/`): `NEVER_INTERRUPT_HUMAN`, `AUTH_GATE`, `PARTNER_ORDER`, `REPORT_SUPPRESSION`, and `READ_ONLY`.",
+    "Pluggable async `CRMClient`, `OMSClient`, and `CatalogClient` (`src/domain/enrichment/`) plus voice-note STT support (`src/domain/media/`).",
+    "Zero-credential CLI simulation (`bin/bot-demo.py`), golden-set eval harness (`bin/eval-harness.py`), and 161 passing pytest cases."
+  ],
+  "configurableInputs": [
+    {
+      "name": "CHANNEL_PROVIDER",
+      "default": "chatwoot"
+    },
+    {
+      "name": "WEBHOOK_HMAC_SECRET",
+      "default": "replace_with_webhook_hmac_secret"
+    },
+    {
+      "name": "CHATWOOT_BASE_URL",
+      "default": "http://localhost:3000"
+    },
+    {
+      "name": "CHATWOOT_API_TOKEN",
+      "default": "replace_with_bot_access_token"
+    },
+    {
+      "name": "FRESHCHAT_API_URL",
+      "default": "https://api.freshchat.com/v2"
+    },
+    {
+      "name": "FRESHCHAT_API_TOKEN",
+      "default": "replace_with_freshchat_token"
+    },
+    {
+      "name": "REDIS_URL",
+      "default": "redis://localhost:6379/0"
+    },
+    {
+      "name": "CONV_LOCK_TTL",
+      "default": "45"
+    },
+    {
+      "name": "CRM_API_BASE",
+      "default": "https://crm.ops.example.org/api"
+    },
+    {
+      "name": "OMS_API_BASE",
+      "default": "https://oms.ops.example.org/api"
+    },
+    {
+      "name": "CATALOG_API_BASE",
+      "default": "https://catalog.ops.example.org/api"
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "default": "replace_with_llm_api_key"
+    },
+    {
+      "name": "OPERATING_HOURS_START",
+      "default": "08:00"
+    },
+    {
+      "name": "OPERATING_HOURS_END",
+      "default": "22:00"
+    },
+    {
+      "name": "OPERATING_TIMEZONE",
+      "default": "UTC"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/bot-demo.py                 # run 3-channel offline routing & dedup simulation",
+    "python3 bin/eval-harness.py             # run golden-set policy evaluation",
+    "pytest -q tests/                        # run all 161 unit & integration tests",
+    "uvicorn src.webhook.app:app --port 8000 # start FastAPI webhook server"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>Omnichannel &amp; WhatsApp AI Customer Support Bot</h1>
+  <p>Production AI Customer Support &amp; WhatsApp Resolution Bot: persist-then-process webhooks, Redis TTL dedup locks, deterministic-first router, pluggable CRM/OMS adapter, and eval harness.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/freshchat-bot-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/freshchat-bot-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/freshchat-bot-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Tutorial chatbots wire an LLM directly to a webhook and fail on day one of production traffic: webhook retries trigger triple replies, stray &#x27;Thank you!&#x27; messages burn tokens and reopen resolved tickets, bots talk over live human agents, and unverified order lookups leak customer PII. `freshchat-bot-public` packages the complete 7-layer deterministic-first pipeline used in high-volume omnichannel support.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Multi-channel webhook adapters (`src/channels/adapters.py`) normalizing **Freshchat**, **Chatwoot**, and **WhatsApp Cloud API** events.</li><li>HMAC SHA-256 webhook signature verification (`src/webhook/hmac_verify.py`) and Redis `SETNX` `conv_lock` burst deduplication.</li><li>Zero-LLM-cost noise &amp; echo filter (`src/domain/noise_filter.py`) dropping stray acknowledgments, CSAT ratings, and bot echoes.</li><li>Five deterministic policy guards (`src/domain/guards/`): `NEVER_INTERRUPT_HUMAN`, `AUTH_GATE`, `PARTNER_ORDER`, `REPORT_SUPPRESSION`, and `READ_ONLY`.</li><li>Pluggable async `CRMClient`, `OMSClient`, and `CatalogClient` (`src/domain/enrichment/`) plus voice-note STT support (`src/domain/media/`).</li><li>Zero-credential CLI simulation (`bin/bot-demo.py`), golden-set eval harness (`bin/eval-harness.py`), and 161 passing pytest cases.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/freshchat-bot-public.git
+cd freshchat-bot-public
+python3 bin/bot-demo.py                 # run 3-channel offline routing &amp; dedup simulation
+python3 bin/eval-harness.py             # run golden-set policy evaluation
+pytest -q tests/                        # run all 161 unit &amp; integration tests
+uvicorn src.webhook.app:app --port 8000 # start FastAPI webhook server</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>CHANNEL_PROVIDER</code></td><td><code>chatwoot</code></td><td></td></tr><tr><td><code>WEBHOOK_HMAC_SECRET</code></td><td><code>replace_with_webhook_hmac_secret</code></td><td></td></tr><tr><td><code>CHATWOOT_BASE_URL</code></td><td><code>http://localhost:3000</code></td><td></td></tr><tr><td><code>CHATWOOT_API_TOKEN</code></td><td><code>replace_with_bot_access_token</code></td><td></td></tr><tr><td><code>FRESHCHAT_API_URL</code></td><td><code>https://api.freshchat.com/v2</code></td><td></td></tr><tr><td><code>FRESHCHAT_API_TOKEN</code></td><td><code>replace_with_freshchat_token</code></td><td></td></tr><tr><td><code>REDIS_URL</code></td><td><code>redis://localhost:6379/0</code></td><td></td></tr><tr><td><code>CONV_LOCK_TTL</code></td><td><code>45</code></td><td></td></tr><tr><td><code>CRM_API_BASE</code></td><td><code>https://crm.ops.example.org/api</code></td><td></td></tr><tr><td><code>OMS_API_BASE</code></td><td><code>https://oms.ops.example.org/api</code></td><td></td></tr><tr><td><code>CATALOG_API_BASE</code></td><td><code>https://catalog.ops.example.org/api</code></td><td></td></tr><tr><td><code>ANTHROPIC_API_KEY</code></td><td><code>replace_with_llm_api_key</code></td><td></td></tr><tr><td><code>OPERATING_HOURS_START</code></td><td><code>08:00</code></td><td></td></tr><tr><td><code>OPERATING_HOURS_END</code></td><td><code>22:00</code></td><td></td></tr><tr><td><code>OPERATING_TIMEZONE</code></td><td><code>UTC</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source freshchat bot self hosted MIT</code></li><li><code>Omnichannel &amp; WhatsApp AI Customer Support Bot github configurable .env</code></li><li><code>how to self host freshchat bot with docker python typescript</code></li><li><code>open source whatsapp bot reference architecture</code></li><li><code>open source customer support reference architecture</code></li><li><code>open source ai chatbot reference architecture</code></li><li><code>open source webhook reference architecture</code></li><li><code>open source redis reference architecture</code></li><li><code>open source llm agents reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">whatsapp-bot</span> <span class="tag">customer-support</span> <span class="tag">ai-chatbot</span> <span class="tag">webhook</span> <span class="tag">redis</span> <span class="tag">llm-agents</span> <span class="tag">typescript</span> <span class="tag">conversational-ai</span> <span class="tag">eval-harness</span> <span class="tag">helpdesk</span></div>
+</body>
+</html>

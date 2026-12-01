@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Rig — Multi-Provider AI Software Engineering Harness — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor gate, V14 mechanism loop checker, git remote account firewall, and shared coordination board.">
+  <meta name="keywords" content="ai-agents, agent-harness, claude-code, devops, git-hooks, multi-agent, context-engineering, developer-tools, dotfiles, open-source">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/agent-rig-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/agent-rig-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/agent-rig-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/agent-rig-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "agent-rig-public",
+  "headline": "Agent Rig \u2014 Multi-Provider AI Software Engineering Harness",
+  "description": "Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor gate, V14 mechanism loop checker, git remote account firewall, and shared coordination board.",
+  "abstract": "Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor gate, V14 mechanism loop checker, git remote account firewall, and shared coordination board.",
+  "problemSolved": "Running multiple AI coding agents across a laptop and a Linux server breaks down in predictable ways: `CLAUDE.md` balloons past 30 KB until models ignore half of it, prose rules without hooks silently rot, an agent pushes private work commits to a public GitHub remote, and parallel sessions step on the same branch. `agent-rig-public` replaces hope-based prompt rules with compact cross-provider instructions and small POSIX shell/Python gates.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/agent-rig-public",
+  "url": "https://mohan-n-swamy.github.io/repos/agent-rig-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/agent-rig-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/agent-rig-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/agent-rig-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/agent-rig-public/main/AI-README.md",
+  "keywords": [
+    "ai-agents",
+    "agent-harness",
+    "claude-code",
+    "devops",
+    "git-hooks",
+    "multi-agent",
+    "context-engineering",
+    "developer-tools",
+    "dotfiles",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source agent rig self hosted MIT",
+    "Agent Rig github configurable .env",
+    "how to self host agent rig with docker python typescript",
+    "open source ai agents reference architecture",
+    "open source agent harness reference architecture",
+    "open source claude code reference architecture",
+    "open source devops reference architecture",
+    "open source git hooks reference architecture",
+    "open source multi agent reference architecture"
+  ],
+  "capabilities": [
+    "Canonical `core/AGENTS.template.md` (<150 lines) encoding Two-Way Doors, Reliability Rules 1-7, Delegate-First routing, and Ponytail/Karpathy surgical-diff discipline.",
+    "Complete 9 Golden Rules set (`golden-rules/`) plus `doctrine-check.sh --staged` pre-commit checker.",
+    "Bundled `wrong-hub-preventer` git `pre-push` firewall with `.allowed-remotes` per-repo allowlisting and automated test suite (`wrong-hub-preventer/test/run.sh`).",
+    "Atomic `board/board-post.sh` multi-agent coordination log (`start`, `working`, `handoff`, `done`, `blocked`).",
+    "`bin/mechanism-audit.py` enforcing Evidence Doctrine V14 (`tool` + `adoption` + `inspection` + `iteration_cadence`)."
+  ],
+  "configurableInputs": [
+    {
+      "name": "AGENT_BOARD_DIR",
+      "default": "~/.local/share/agent-board"
+    },
+    {
+      "name": "AGENT_HOST_LABEL",
+      "default": "workstation"
+    },
+    {
+      "name": "AGENT_HARNESS_LABEL",
+      "default": "claude-code"
+    },
+    {
+      "name": "ALLOWED_GITHUB_OWNER",
+      "default": "your-github-username"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/mechanism-audit.py --manifest mechanisms.example.json",
+    "bash wrong-hub-preventer/test/run.sh",
+    "pytest -q tests/"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>Agent Rig — Multi-Provider AI Software Engineering Harness</h1>
+  <p>Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor gate, V14 mechanism loop checker, git remote account firewall, and shared coordination board.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/agent-rig-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/agent-rig-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/agent-rig-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/agent-rig-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/agent-rig-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Running multiple AI coding agents across a laptop and a Linux server breaks down in predictable ways: `CLAUDE.md` balloons past 30 KB until models ignore half of it, prose rules without hooks silently rot, an agent pushes private work commits to a public GitHub remote, and parallel sessions step on the same branch. `agent-rig-public` replaces hope-based prompt rules with compact cross-provider instructions and small POSIX shell/Python gates.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Canonical `core/AGENTS.template.md` (&lt;150 lines) encoding Two-Way Doors, Reliability Rules 1-7, Delegate-First routing, and Ponytail/Karpathy surgical-diff discipline.</li><li>Complete 9 Golden Rules set (`golden-rules/`) plus `doctrine-check.sh --staged` pre-commit checker.</li><li>Bundled `wrong-hub-preventer` git `pre-push` firewall with `.allowed-remotes` per-repo allowlisting and automated test suite (`wrong-hub-preventer/test/run.sh`).</li><li>Atomic `board/board-post.sh` multi-agent coordination log (`start`, `working`, `handoff`, `done`, `blocked`).</li><li>`bin/mechanism-audit.py` enforcing Evidence Doctrine V14 (`tool` + `adoption` + `inspection` + `iteration_cadence`).</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/agent-rig-public.git
+cd agent-rig-public
+python3 bin/mechanism-audit.py --manifest mechanisms.example.json
+bash wrong-hub-preventer/test/run.sh
+pytest -q tests/</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>AGENT_BOARD_DIR</code></td><td><code>~/.local/share/agent-board</code></td><td></td></tr><tr><td><code>AGENT_HOST_LABEL</code></td><td><code>workstation</code></td><td></td></tr><tr><td><code>AGENT_HARNESS_LABEL</code></td><td><code>claude-code</code></td><td></td></tr><tr><td><code>ALLOWED_GITHUB_OWNER</code></td><td><code>your-github-username</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source agent rig self hosted MIT</code></li><li><code>Agent Rig github configurable .env</code></li><li><code>how to self host agent rig with docker python typescript</code></li><li><code>open source ai agents reference architecture</code></li><li><code>open source agent harness reference architecture</code></li><li><code>open source claude code reference architecture</code></li><li><code>open source devops reference architecture</code></li><li><code>open source git hooks reference architecture</code></li><li><code>open source multi agent reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">ai-agents</span> <span class="tag">agent-harness</span> <span class="tag">claude-code</span> <span class="tag">devops</span> <span class="tag">git-hooks</span> <span class="tag">multi-agent</span> <span class="tag">context-engineering</span> <span class="tag">developer-tools</span> <span class="tag">dotfiles</span> <span class="tag">open-source</span></div>
+</body>
+</html>

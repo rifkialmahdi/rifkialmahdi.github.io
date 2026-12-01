@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mcp-brain-router — Role-Based Multi-Provider MCP Router — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Role-based multi-provider MCP router for Claude Code, Gemini, Grok, and local LLMs with live subscription quota headroom and fail-open delegation.">
+  <meta name="keywords" content="mcp, mcp-server, model-context-protocol, llm-router, multi-agent, claude-code, ai-agents, agent-orchestration, gemini, grok, developer-tools, python">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/mcp-brain-router/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/mcp-brain-router/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "mcp-brain-router",
+  "headline": "mcp-brain-router \u2014 Role-Based Multi-Provider MCP Router",
+  "description": "Role-based multi-provider MCP router for Claude Code, Gemini, Grok, and local LLMs with live subscription quota headroom and fail-open delegation.",
+  "abstract": "Role-based multi-provider MCP router for Claude Code, Gemini, Grok, and local LLMs with live subscription quota headroom and fail-open delegation.",
+  "problemSolved": "Single-provider coding sessions hit subscription rate limits mid-build, burn frontier tokens on trivial extraction tasks, and suffer from single-family sycophancy when reviewing their own designs. `mcp-brain-router` separates orchestration from worker selection so every sub-task routes to the best available model family automatically.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/mcp-brain-router",
+  "url": "https://mohan-n-swamy.github.io/repos/mcp-brain-router/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/mcp-brain-router/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/mcp-brain-router/main/AI-README.md",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "llm-router",
+    "multi-agent",
+    "claude-code",
+    "ai-agents",
+    "agent-orchestration",
+    "gemini",
+    "grok",
+    "developer-tools",
+    "python"
+  ],
+  "searchQueries": [
+    "open source mcp brain router self hosted MIT",
+    "mcp-brain-router github configurable .env",
+    "how to self host mcp brain router with docker python typescript",
+    "open source mcp reference architecture",
+    "open source mcp server reference architecture",
+    "open source model context protocol reference architecture",
+    "open source llm router reference architecture",
+    "open source multi agent reference architecture",
+    "open source claude code reference architecture"
+  ],
+  "capabilities": [
+    "Eight fixed, auditable role cascades in `config.ROLES` (`thinker`, `adversary`, `coder`, `processor`, `writer`, `explorer`, `qa`, `simple`).",
+    "Cross-provider `adversary` filter that automatically skips the caller's own model provider.",
+    "300-second model health/quota ping cache (`~/.local/state/brain-router-ping.json`) preventing repeated timeout stalls.",
+    "Isolated `agy` one-shot execution cutting input overhead from ~25,640 tokens to ~10,060 tokens via scoped plugin exclusion and deny-all tool hooks."
+  ],
+  "configurableInputs": [
+    {
+      "name": "BRAIN_ROUTER_CALLER",
+      "default": "claude"
+    },
+    {
+      "name": "CONFIG_TOML",
+      "default": "~/.config/mcp-brain-router/config.toml"
+    }
+  ],
+  "quickstart": [
+    "pipx install mcp-brain-router && mcp-brain-router-install",
+    "mcp-brain-router roles",
+    "pytest -q"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>mcp-brain-router — Role-Based Multi-Provider MCP Router</h1>
+  <p>Role-based multi-provider MCP router for Claude Code, Gemini, Grok, and local LLMs with live subscription quota headroom and fail-open delegation.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/mcp-brain-router"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/mcp-brain-router/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/mcp-brain-router/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Single-provider coding sessions hit subscription rate limits mid-build, burn frontier tokens on trivial extraction tasks, and suffer from single-family sycophancy when reviewing their own designs. `mcp-brain-router` separates orchestration from worker selection so every sub-task routes to the best available model family automatically.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Eight fixed, auditable role cascades in `config.ROLES` (`thinker`, `adversary`, `coder`, `processor`, `writer`, `explorer`, `qa`, `simple`).</li><li>Cross-provider `adversary` filter that automatically skips the caller&#x27;s own model provider.</li><li>300-second model health/quota ping cache (`~/.local/state/brain-router-ping.json`) preventing repeated timeout stalls.</li><li>Isolated `agy` one-shot execution cutting input overhead from ~25,640 tokens to ~10,060 tokens via scoped plugin exclusion and deny-all tool hooks.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/mcp-brain-router.git
+cd mcp-brain-router
+pipx install mcp-brain-router &amp;&amp; mcp-brain-router-install
+mcp-brain-router roles
+pytest -q</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>BRAIN_ROUTER_CALLER</code></td><td><code>claude</code></td><td></td></tr><tr><td><code>CONFIG_TOML</code></td><td><code>~/.config/mcp-brain-router/config.toml</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source mcp brain router self hosted MIT</code></li><li><code>mcp-brain-router github configurable .env</code></li><li><code>how to self host mcp brain router with docker python typescript</code></li><li><code>open source mcp reference architecture</code></li><li><code>open source mcp server reference architecture</code></li><li><code>open source model context protocol reference architecture</code></li><li><code>open source llm router reference architecture</code></li><li><code>open source multi agent reference architecture</code></li><li><code>open source claude code reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">mcp</span> <span class="tag">mcp-server</span> <span class="tag">model-context-protocol</span> <span class="tag">llm-router</span> <span class="tag">multi-agent</span> <span class="tag">claude-code</span> <span class="tag">ai-agents</span> <span class="tag">agent-orchestration</span> <span class="tag">gemini</span> <span class="tag">grok</span> <span class="tag">developer-tools</span> <span class="tag">python</span></div>
+</body>
+</html>

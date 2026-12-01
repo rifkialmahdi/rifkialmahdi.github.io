@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rigor v2 — Pre-Work Specification &amp; Stop-Time Evidence Gates — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Pre-work specification gate, executable checklist runner (.rigor.receipt.tsv), and Stop-time evidence verifier for Claude Code and AI coding agents.">
+  <meta name="keywords" content="claude-code, ai-agents, agent-harness, software-quality, verification, tdd, context-engineering, developer-tools, cli, claude-hooks">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/rigor/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/rigor/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/rigor/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/rigor/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "rigor",
+  "headline": "Rigor v2 \u2014 Pre-Work Specification & Stop-Time Evidence Gates",
+  "description": "Pre-work specification gate, executable checklist runner (.rigor.receipt.tsv), and Stop-time evidence verifier for Claude Code and AI coding agents.",
+  "abstract": "Pre-work specification gate, executable checklist runner (.rigor.receipt.tsv), and Stop-time evidence verifier for Claude Code and AI coding agents.",
+  "problemSolved": "AI coding agents jump straight into editing files before naming failure modes and routinely claim 'done, everything works' without running an end-to-end check. `rigor` wires two mechanical gates into your harness: answer Question 0 and the Six Questions before the third file edit, and prove every check ran before saying done.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/rigor",
+  "url": "https://mohan-n-swamy.github.io/repos/rigor/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/rigor/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/rigor/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/rigor/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/rigor/main/AI-README.md",
+  "keywords": [
+    "claude-code",
+    "ai-agents",
+    "agent-harness",
+    "software-quality",
+    "verification",
+    "tdd",
+    "context-engineering",
+    "developer-tools",
+    "cli",
+    "claude-hooks"
+  ],
+  "searchQueries": [
+    "open source rigor self hosted MIT",
+    "Rigor v2 github configurable .env",
+    "how to self host rigor with docker python typescript",
+    "open source claude code reference architecture",
+    "open source ai agents reference architecture",
+    "open source agent harness reference architecture",
+    "open source software quality reference architecture",
+    "open source verification reference architecture",
+    "open source tdd reference architecture"
+  ],
+  "capabilities": [
+    "`hooks/rigor-gate.sh` blocking the 3rd distinct edited file without a validated `.rigor.md`.",
+    "**New in v2 \u2014 `bin/rigor-run`:** Executes every backtick command in `\u00a71 FLAWLESS` and `\u00a72 MUST NOT` and writes a SHA-bound `.rigor.receipt.tsv`.",
+    "**New in v2 \u2014 `canon/EVIDENCE-DOCTRINE.md`:** V1-V14 rules for provenance, broken-fixture gate testing, and closed mechanism loops.",
+    "`hooks/evidence-gate.sh` Stop hook blocking unbacked completion claims, paired with `canon/PONYTAIL.md` anti-bloat discipline."
+  ],
+  "configurableInputs": [
+    {
+      "name": "RIGOR_FILE_THRESHOLD",
+      "default": "3"
+    },
+    {
+      "name": "RIGOR_GATE_OFF",
+      "default": "0"
+    }
+  ],
+  "quickstart": [
+    "brew install mohan-n-swamy/tap/rigor && rigor install",
+    "bin/rigor self-test",
+    "bin/rigor-run .rigor.md --list",
+    "bash tests/test.sh"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>Rigor v2 — Pre-Work Specification &amp; Stop-Time Evidence Gates</h1>
+  <p>Pre-work specification gate, executable checklist runner (.rigor.receipt.tsv), and Stop-time evidence verifier for Claude Code and AI coding agents.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/rigor"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/rigor/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/rigor/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/rigor/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/rigor/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>AI coding agents jump straight into editing files before naming failure modes and routinely claim &#x27;done, everything works&#x27; without running an end-to-end check. `rigor` wires two mechanical gates into your harness: answer Question 0 and the Six Questions before the third file edit, and prove every check ran before saying done.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>`hooks/rigor-gate.sh` blocking the 3rd distinct edited file without a validated `.rigor.md`.</li><li>**New in v2 — `bin/rigor-run`:** Executes every backtick command in `§1 FLAWLESS` and `§2 MUST NOT` and writes a SHA-bound `.rigor.receipt.tsv`.</li><li>**New in v2 — `canon/EVIDENCE-DOCTRINE.md`:** V1-V14 rules for provenance, broken-fixture gate testing, and closed mechanism loops.</li><li>`hooks/evidence-gate.sh` Stop hook blocking unbacked completion claims, paired with `canon/PONYTAIL.md` anti-bloat discipline.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/rigor.git
+cd rigor
+brew install mohan-n-swamy/tap/rigor &amp;&amp; rigor install
+bin/rigor self-test
+bin/rigor-run .rigor.md --list
+bash tests/test.sh</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>RIGOR_FILE_THRESHOLD</code></td><td><code>3</code></td><td></td></tr><tr><td><code>RIGOR_GATE_OFF</code></td><td><code>0</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source rigor self hosted MIT</code></li><li><code>Rigor v2 github configurable .env</code></li><li><code>how to self host rigor with docker python typescript</code></li><li><code>open source claude code reference architecture</code></li><li><code>open source ai agents reference architecture</code></li><li><code>open source agent harness reference architecture</code></li><li><code>open source software quality reference architecture</code></li><li><code>open source verification reference architecture</code></li><li><code>open source tdd reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">claude-code</span> <span class="tag">ai-agents</span> <span class="tag">agent-harness</span> <span class="tag">software-quality</span> <span class="tag">verification</span> <span class="tag">tdd</span> <span class="tag">context-engineering</span> <span class="tag">developer-tools</span> <span class="tag">cli</span> <span class="tag">claude-hooks</span></div>
+</body>
+</html>

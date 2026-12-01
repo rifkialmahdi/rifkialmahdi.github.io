@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tmux-llm-dashboard — Multi-Provider LLM Quota &amp; Headroom Tmux Pane — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.">
+  <meta name="keywords" content="tmux, llm, claude-code, token-usage, cost-monitoring, terminal-dashboard, cli, ai-agents, shell, developer-tools">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "tmux-llm-dashboard",
+  "headline": "tmux-llm-dashboard \u2014 Multi-Provider LLM Quota & Headroom Tmux Pane",
+  "description": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
+  "abstract": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
+  "problemSolved": "Engineers running multiple AI coding subscriptions hit 5-hour or weekly quota walls mid-refactor because usage sits buried across four separate billing web pages, while naive statusbar scripts curl APIs synchronously and freeze tmux. `tmux-llm-dashboard` renders instantaneously from tiny state files and refreshes stale providers asynchronously behind lockfiles.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/tmux-llm-dashboard",
+  "url": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/tmux-llm-dashboard/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/tmux-llm-dashboard/main/AI-README.md",
+  "keywords": [
+    "tmux",
+    "llm",
+    "claude-code",
+    "token-usage",
+    "cost-monitoring",
+    "terminal-dashboard",
+    "cli",
+    "ai-agents",
+    "shell",
+    "developer-tools"
+  ],
+  "searchQueries": [
+    "open source tmux llm dashboard self hosted MIT",
+    "tmux-llm-dashboard github configurable .env",
+    "how to self host tmux llm dashboard with docker python typescript",
+    "open source tmux reference architecture",
+    "open source llm reference architecture",
+    "open source claude code reference architecture",
+    "open source token usage reference architecture",
+    "open source cost monitoring reference architecture",
+    "open source terminal dashboard reference architecture"
+  ],
+  "capabilities": [
+    "Sub-15ms cached rendering (`status.sh --all` / `--watch <pane>`) with Gruvbox truecolor ANSI formatting.",
+    "Global refresh-attempt backoff and stale-lock reclamation (`LOCK_STALE_AFTER=120s`) preventing background curl stampedes.",
+    "Modular provider helpers (`helpers/codex-quota.sh`, `gemini-ultra-quota.sh`, `glm-quota.sh`, `deepseek-balance.sh`, `usage-line.sh`).",
+    "Zero-credential terminal preview via `bash helpers/demo-preview.sh`."
+  ],
+  "configurableInputs": [
+    {
+      "name": "MMS_STATE_DIR",
+      "default": "~/.local/state/tmux-llm-dashboard"
+    },
+    {
+      "name": "MMS_HOSTS",
+      "default": "worker:127.0.0.1:22"
+    },
+    {
+      "name": "MMS_TZ",
+      "default": "UTC"
+    }
+  ],
+  "quickstart": [
+    "brew install mohan-n-swamy/tap/tmux-llm-dashboard",
+    "bash helpers/demo-preview.sh",
+    "./install.sh"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>tmux-llm-dashboard — Multi-Provider LLM Quota &amp; Headroom Tmux Pane</h1>
+  <p>Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/tmux-llm-dashboard"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Engineers running multiple AI coding subscriptions hit 5-hour or weekly quota walls mid-refactor because usage sits buried across four separate billing web pages, while naive statusbar scripts curl APIs synchronously and freeze tmux. `tmux-llm-dashboard` renders instantaneously from tiny state files and refreshes stale providers asynchronously behind lockfiles.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Sub-15ms cached rendering (`status.sh --all` / `--watch &lt;pane&gt;`) with Gruvbox truecolor ANSI formatting.</li><li>Global refresh-attempt backoff and stale-lock reclamation (`LOCK_STALE_AFTER=120s`) preventing background curl stampedes.</li><li>Modular provider helpers (`helpers/codex-quota.sh`, `gemini-ultra-quota.sh`, `glm-quota.sh`, `deepseek-balance.sh`, `usage-line.sh`).</li><li>Zero-credential terminal preview via `bash helpers/demo-preview.sh`.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/tmux-llm-dashboard.git
+cd tmux-llm-dashboard
+brew install mohan-n-swamy/tap/tmux-llm-dashboard
+bash helpers/demo-preview.sh
+./install.sh</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>MMS_STATE_DIR</code></td><td><code>~/.local/state/tmux-llm-dashboard</code></td><td></td></tr><tr><td><code>MMS_HOSTS</code></td><td><code>worker:127.0.0.1:22</code></td><td></td></tr><tr><td><code>MMS_TZ</code></td><td><code>UTC</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source tmux llm dashboard self hosted MIT</code></li><li><code>tmux-llm-dashboard github configurable .env</code></li><li><code>how to self host tmux llm dashboard with docker python typescript</code></li><li><code>open source tmux reference architecture</code></li><li><code>open source llm reference architecture</code></li><li><code>open source claude code reference architecture</code></li><li><code>open source token usage reference architecture</code></li><li><code>open source cost monitoring reference architecture</code></li><li><code>open source terminal dashboard reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">tmux</span> <span class="tag">llm</span> <span class="tag">claude-code</span> <span class="tag">token-usage</span> <span class="tag">cost-monitoring</span> <span class="tag">terminal-dashboard</span> <span class="tag">cli</span> <span class="tag">ai-agents</span> <span class="tag">shell</span> <span class="tag">developer-tools</span></div>
+</body>
+</html>

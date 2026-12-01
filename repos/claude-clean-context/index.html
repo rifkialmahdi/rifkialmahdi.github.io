@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>claude-clean-context — Context-Window Hygiene &amp; Memory Blueprint — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Deterministic context-window hygiene distiller and skills auditor that keeps Claude Code and AI agent always-loaded memory lean.">
+  <meta name="keywords" content="claude-code, context-engineering, llm-optimization, token-optimization, ai-agents, claude-skills, developer-tools, python, cli">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/claude-clean-context/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/claude-clean-context/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/claude-clean-context/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/claude-clean-context/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "claude-clean-context",
+  "headline": "claude-clean-context \u2014 Context-Window Hygiene & Memory Blueprint",
+  "description": "Deterministic context-window hygiene distiller and skills auditor that keeps Claude Code and AI agent always-loaded memory lean.",
+  "abstract": "Deterministic context-window hygiene distiller and skills auditor that keeps Claude Code and AI agent always-loaded memory lean.",
+  "problemSolved": "Stuffing every past lesson, schema, and runbook into `CLAUDE.md` consumes 25K+ tokens on turn one and degrades instruction following across every prompt. `claude-clean-context` separates tiny standing rules from on-demand skills and indexed semantic retrieval.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/claude-clean-context",
+  "url": "https://mohan-n-swamy.github.io/repos/claude-clean-context/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/claude-clean-context/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/claude-clean-context/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/claude-clean-context/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/claude-clean-context/main/AI-README.md",
+  "keywords": [
+    "claude-code",
+    "context-engineering",
+    "llm-optimization",
+    "token-optimization",
+    "ai-agents",
+    "claude-skills",
+    "developer-tools",
+    "python",
+    "cli"
+  ],
+  "searchQueries": [
+    "open source claude clean context self hosted MIT",
+    "claude-clean-context github configurable .env",
+    "how to self host claude clean context with docker python typescript",
+    "open source claude code reference architecture",
+    "open source context engineering reference architecture",
+    "open source llm optimization reference architecture",
+    "open source token optimization reference architecture",
+    "open source ai agents reference architecture",
+    "open source claude skills reference architecture"
+  ],
+  "capabilities": [
+    "A context-window hygiene architecture and implementation blueprint that keeps always-loaded `CLAUDE.md` / `AGENTS.md` instructions compact while routing project memory and on-demand skills cleanly.",
+    "Complete human and machine documentation pack (`AI-README.md`, `llms.txt`, `AGENTS.md`, `PRD`, `PR-FAQ`, `HLD`, `LLD`, `RESEARCH-2026`)."
+  ],
+  "configurableInputs": [
+    {
+      "name": "LOG_LEVEL",
+      "default": "info"
+    }
+  ],
+  "quickstart": [
+    "ls doctrine/ blueprint/ docs/",
+    "cat doctrine/CLAUDE.md.template"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>claude-clean-context — Context-Window Hygiene &amp; Memory Blueprint</h1>
+  <p>Deterministic context-window hygiene distiller and skills auditor that keeps Claude Code and AI agent always-loaded memory lean.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/claude-clean-context"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/claude-clean-context/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/claude-clean-context/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/claude-clean-context/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/claude-clean-context/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Stuffing every past lesson, schema, and runbook into `CLAUDE.md` consumes 25K+ tokens on turn one and degrades instruction following across every prompt. `claude-clean-context` separates tiny standing rules from on-demand skills and indexed semantic retrieval.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>A context-window hygiene architecture and implementation blueprint that keeps always-loaded `CLAUDE.md` / `AGENTS.md` instructions compact while routing project memory and on-demand skills cleanly.</li><li>Complete human and machine documentation pack (`AI-README.md`, `llms.txt`, `AGENTS.md`, `PRD`, `PR-FAQ`, `HLD`, `LLD`, `RESEARCH-2026`).</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/claude-clean-context.git
+cd claude-clean-context
+ls doctrine/ blueprint/ docs/
+cat doctrine/CLAUDE.md.template</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>LOG_LEVEL</code></td><td><code>info</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source claude clean context self hosted MIT</code></li><li><code>claude-clean-context github configurable .env</code></li><li><code>how to self host claude clean context with docker python typescript</code></li><li><code>open source claude code reference architecture</code></li><li><code>open source context engineering reference architecture</code></li><li><code>open source llm optimization reference architecture</code></li><li><code>open source token optimization reference architecture</code></li><li><code>open source ai agents reference architecture</code></li><li><code>open source claude skills reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">claude-code</span> <span class="tag">context-engineering</span> <span class="tag">llm-optimization</span> <span class="tag">token-optimization</span> <span class="tag">ai-agents</span> <span class="tag">claude-skills</span> <span class="tag">developer-tools</span> <span class="tag">python</span> <span class="tag">cli</span></div>
+</body>
+</html>

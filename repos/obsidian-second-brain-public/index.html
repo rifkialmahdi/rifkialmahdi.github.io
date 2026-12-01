@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obsidian Second Brain — Two-Vault AI Knowledge System — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.">
+  <meta name="keywords" content="obsidian, second-brain, pkm, personal-knowledge-management, para-method, markdown, local-first, ai-agents, knowledge-graph, claude-code">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "obsidian-second-brain-public",
+  "headline": "Obsidian Second Brain \u2014 Two-Vault AI Knowledge System",
+  "description": "Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.",
+  "abstract": "Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.",
+  "problemSolved": "Single-vault PKM setups collapse once AI coding agents and background bots join the workflow: daily code logs drown evergreen notes, agents grep blindly across thousands of files, folder renames silently break Dataview dashboards, and unattended bots cause sync conflicts. Splitting active engineering from evergreen memory \u2014 backed by deterministic YAML registries, a 4-rung discovery cascade, and an append-only bot outbox \u2014 keeps both vaults fast, clean, and conflict-free.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/obsidian-second-brain-public",
+  "url": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/obsidian-second-brain-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/obsidian-second-brain-public/main/AI-README.md",
+  "keywords": [
+    "obsidian",
+    "second-brain",
+    "pkm",
+    "personal-knowledge-management",
+    "para-method",
+    "markdown",
+    "local-first",
+    "ai-agents",
+    "knowledge-graph",
+    "claude-code"
+  ],
+  "searchQueries": [
+    "open source obsidian second brain self hosted MIT",
+    "Obsidian Second Brain github configurable .env",
+    "how to self host obsidian second brain with docker python typescript",
+    "open source obsidian reference architecture",
+    "open source second brain reference architecture",
+    "open source pkm reference architecture",
+    "open source personal knowledge management reference architecture",
+    "open source para method reference architecture",
+    "open source markdown reference architecture"
+  ],
+  "capabilities": [
+    "Ready-to-open dual Obsidian vaults (`vaults/engineering-hub/` and `vaults/knowledge-garden/`) with sample notes, `VAULT-RULES.md`, and `SEARCH.md`.",
+    "Golden-ratio warm dark-mode CSS snippets (`golden-ratio-theme.css`, `typed-pages.css`, `footnotes-subtle.css`) ready to toggle in Obsidian Appearance settings.",
+    "Native Obsidian `.base` view (`-1.atlas/active-projects.base`) alongside Dataview MOC indices.",
+    "Report-only `bin/vault-linter.py` checking dead Dataview queries, folder depth ceilings, unbalanced markers, and PII phone/WhatsApp leaks.",
+    "Collision-free `bin/bot-outbox-collect.py` enforcing single-writer safety for background agents."
+  ],
+  "configurableInputs": [
+    {
+      "name": "GARDEN_VAULT_PATH",
+      "default": "./vaults/knowledge-garden"
+    },
+    {
+      "name": "ENGINEERING_VAULT_PATH",
+      "default": "./vaults/engineering-hub"
+    },
+    {
+      "name": "BOT_OUTBOX_DIR",
+      "default": "./tmp-outbox"
+    },
+    {
+      "name": "MAX_HUMAN_FOLDER_DEPTH",
+      "default": "3"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/vault-linter.py vaults/knowledge-garden --strict",
+    "pytest -q tests/",
+    "# Open vaults/knowledge-garden and vaults/engineering-hub in Obsidian -> Settings -> Appearance -> CSS Snippets ON"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>Obsidian Second Brain — Two-Vault AI Knowledge System</h1>
+  <p>Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/obsidian-second-brain-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Single-vault PKM setups collapse once AI coding agents and background bots join the workflow: daily code logs drown evergreen notes, agents grep blindly across thousands of files, folder renames silently break Dataview dashboards, and unattended bots cause sync conflicts. Splitting active engineering from evergreen memory — backed by deterministic YAML registries, a 4-rung discovery cascade, and an append-only bot outbox — keeps both vaults fast, clean, and conflict-free.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Ready-to-open dual Obsidian vaults (`vaults/engineering-hub/` and `vaults/knowledge-garden/`) with sample notes, `VAULT-RULES.md`, and `SEARCH.md`.</li><li>Golden-ratio warm dark-mode CSS snippets (`golden-ratio-theme.css`, `typed-pages.css`, `footnotes-subtle.css`) ready to toggle in Obsidian Appearance settings.</li><li>Native Obsidian `.base` view (`-1.atlas/active-projects.base`) alongside Dataview MOC indices.</li><li>Report-only `bin/vault-linter.py` checking dead Dataview queries, folder depth ceilings, unbalanced markers, and PII phone/WhatsApp leaks.</li><li>Collision-free `bin/bot-outbox-collect.py` enforcing single-writer safety for background agents.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/obsidian-second-brain-public.git
+cd obsidian-second-brain-public
+python3 bin/vault-linter.py vaults/knowledge-garden --strict
+pytest -q tests/
+# Open vaults/knowledge-garden and vaults/engineering-hub in Obsidian -&gt; Settings -&gt; Appearance -&gt; CSS Snippets ON</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GARDEN_VAULT_PATH</code></td><td><code>./vaults/knowledge-garden</code></td><td></td></tr><tr><td><code>ENGINEERING_VAULT_PATH</code></td><td><code>./vaults/engineering-hub</code></td><td></td></tr><tr><td><code>BOT_OUTBOX_DIR</code></td><td><code>./tmp-outbox</code></td><td></td></tr><tr><td><code>MAX_HUMAN_FOLDER_DEPTH</code></td><td><code>3</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source obsidian second brain self hosted MIT</code></li><li><code>Obsidian Second Brain github configurable .env</code></li><li><code>how to self host obsidian second brain with docker python typescript</code></li><li><code>open source obsidian reference architecture</code></li><li><code>open source second brain reference architecture</code></li><li><code>open source pkm reference architecture</code></li><li><code>open source personal knowledge management reference architecture</code></li><li><code>open source para method reference architecture</code></li><li><code>open source markdown reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">obsidian</span> <span class="tag">second-brain</span> <span class="tag">pkm</span> <span class="tag">personal-knowledge-management</span> <span class="tag">para-method</span> <span class="tag">markdown</span> <span class="tag">local-first</span> <span class="tag">ai-agents</span> <span class="tag">knowledge-graph</span> <span class="tag">claude-code</span></div>
+</body>
+</html>

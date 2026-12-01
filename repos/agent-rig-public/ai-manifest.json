@@ -1,0 +1,75 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "agent-rig-public",
+  "headline": "Agent Rig \u2014 Multi-Provider AI Software Engineering Harness",
+  "description": "Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor gate, V14 mechanism loop checker, git remote account firewall, and shared coordination board.",
+  "abstract": "Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor gate, V14 mechanism loop checker, git remote account firewall, and shared coordination board.",
+  "problemSolved": "Running multiple AI coding agents across a laptop and a Linux server breaks down in predictable ways: `CLAUDE.md` balloons past 30 KB until models ignore half of it, prose rules without hooks silently rot, an agent pushes private work commits to a public GitHub remote, and parallel sessions step on the same branch. `agent-rig-public` replaces hope-based prompt rules with compact cross-provider instructions and small POSIX shell/Python gates.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/agent-rig-public",
+  "url": "https://mohan-n-swamy.github.io/repos/agent-rig-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/agent-rig-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/agent-rig-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/agent-rig-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/agent-rig-public/main/AI-README.md",
+  "keywords": [
+    "ai-agents",
+    "agent-harness",
+    "claude-code",
+    "devops",
+    "git-hooks",
+    "multi-agent",
+    "context-engineering",
+    "developer-tools",
+    "dotfiles",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source agent rig self hosted MIT",
+    "Agent Rig github configurable .env",
+    "how to self host agent rig with docker python typescript",
+    "open source ai agents reference architecture",
+    "open source agent harness reference architecture",
+    "open source claude code reference architecture",
+    "open source devops reference architecture",
+    "open source git hooks reference architecture",
+    "open source multi agent reference architecture"
+  ],
+  "capabilities": [
+    "Canonical `core/AGENTS.template.md` (<150 lines) encoding Two-Way Doors, Reliability Rules 1-7, Delegate-First routing, and Ponytail/Karpathy surgical-diff discipline.",
+    "Complete 9 Golden Rules set (`golden-rules/`) plus `doctrine-check.sh --staged` pre-commit checker.",
+    "Bundled `wrong-hub-preventer` git `pre-push` firewall with `.allowed-remotes` per-repo allowlisting and automated test suite (`wrong-hub-preventer/test/run.sh`).",
+    "Atomic `board/board-post.sh` multi-agent coordination log (`start`, `working`, `handoff`, `done`, `blocked`).",
+    "`bin/mechanism-audit.py` enforcing Evidence Doctrine V14 (`tool` + `adoption` + `inspection` + `iteration_cadence`)."
+  ],
+  "configurableInputs": [
+    {
+      "name": "AGENT_BOARD_DIR",
+      "default": "~/.local/share/agent-board"
+    },
+    {
+      "name": "AGENT_HOST_LABEL",
+      "default": "workstation"
+    },
+    {
+      "name": "AGENT_HARNESS_LABEL",
+      "default": "claude-code"
+    },
+    {
+      "name": "ALLOWED_GITHUB_OWNER",
+      "default": "your-github-username"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/mechanism-audit.py --manifest mechanisms.example.json",
+    "bash wrong-hub-preventer/test/run.sh",
+    "pytest -q tests/"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}

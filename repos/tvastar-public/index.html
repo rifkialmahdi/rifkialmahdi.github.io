@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tvastar — Multi-Site Build-Out &amp; Facilities Control Tower — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Multi-Site Retail, Clinic &amp; Store Build-Out Control Tower: BOQ &amp; 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.">
+  <meta name="keywords" content="control-tower, retail-operations, site-deployment, facility-management, construction-management, boq, project-management, typescript, react, open-source">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/tvastar-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/tvastar-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/tvastar-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/tvastar-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "tvastar-public",
+  "headline": "Tvastar \u2014 Multi-Site Build-Out & Facilities Control Tower",
+  "description": "Multi-Site Retail, Clinic & Store Build-Out Control Tower: BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.",
+  "abstract": "Multi-Site Retail, Clinic & Store Build-Out Control Tower: BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.",
+  "problemSolved": "Rolling out 10 to 200 physical locations simultaneously breaks spreadsheet and WhatsApp coordination: civil contractors bill milestones without photo proof, unit rates for identical HVAC/electrical items vary wildly across cities, and external vendors cannot be added to internal SSO tools without leaking confidential capex budgets. `tvastar-public` gives physical expansion and facilities teams one auditable system from property scouting through live store maintenance.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/tvastar-public",
+  "url": "https://mohan-n-swamy.github.io/repos/tvastar-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/tvastar-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/tvastar-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/tvastar-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/tvastar-public/main/AI-README.md",
+  "keywords": [
+    "control-tower",
+    "retail-operations",
+    "site-deployment",
+    "facility-management",
+    "construction-management",
+    "boq",
+    "project-management",
+    "typescript",
+    "react",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source tvastar self hosted MIT",
+    "Tvastar github configurable .env",
+    "how to self host tvastar with docker python typescript",
+    "open source control tower reference architecture",
+    "open source retail operations reference architecture",
+    "open source site deployment reference architecture",
+    "open source facility management reference architecture",
+    "open source construction management reference architecture",
+    "open source boq reference architecture"
+  ],
+  "capabilities": [
+    "TypeScript monorepo (`packages/core`, `packages/contracts`, `packages/db`, `api/`, `worker/`, `web/`) with strict boundary parsing and integer currency math.",
+    "Dual-hierarchy auth (`api/src/http/google-auth.ts` + `otp-auth.ts`) backed by PostgreSQL Row-Level Security (`RLS`) and immutable audit logs.",
+    "Automated BOQ checker (`boqcheck/`) and declarative stage-gate definitions (`stage-gates/site_buildout_gates.yaml`).",
+    "Post-handover Facilities SLA & SOS breach evaluator (`facilities_radar/sla_radar.py`) + synthetic database seed (`db/seeds/synthetic-seed.ts`)."
+  ],
+  "configurableInputs": [
+    {
+      "name": "PORT",
+      "default": "4000"
+    },
+    {
+      "name": "DATABASE_URL",
+      "default": "postgresql://postgres:postgres@localhost:5432/tvastar"
+    },
+    {
+      "name": "REDIS_URL",
+      "default": "redis://localhost:6379"
+    },
+    {
+      "name": "STORAGE_PROVIDER",
+      "default": "local"
+    },
+    {
+      "name": "S3_BUCKET",
+      "default": "tvastar-site-artifacts"
+    },
+    {
+      "name": "HRMS_SYNC_URL",
+      "default": "https://hrms.ops.example.org/api/employees"
+    },
+    {
+      "name": "OTP_PROVIDER",
+      "default": "console"
+    },
+    {
+      "name": "SESSION_JWT_SECRET",
+      "default": "replace_with_32_byte_random_secret"
+    }
+  ],
+  "quickstart": [
+    "pytest -q tests_platform/                   # verify stage-gate schema & facilities SOS SLA radar",
+    "pnpm install && pnpm run test:unit          # run TypeScript core & contract unit suites",
+    "pnpm run db:migrate:dev && pnpm run db:seed:synthetic",
+    "pnpm run dev                                # launch API, worker, and web control tower"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>Tvastar — Multi-Site Build-Out &amp; Facilities Control Tower</h1>
+  <p>Multi-Site Retail, Clinic &amp; Store Build-Out Control Tower: BOQ &amp; 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/tvastar-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/tvastar-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/tvastar-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/tvastar-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/tvastar-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Rolling out 10 to 200 physical locations simultaneously breaks spreadsheet and WhatsApp coordination: civil contractors bill milestones without photo proof, unit rates for identical HVAC/electrical items vary wildly across cities, and external vendors cannot be added to internal SSO tools without leaking confidential capex budgets. `tvastar-public` gives physical expansion and facilities teams one auditable system from property scouting through live store maintenance.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>TypeScript monorepo (`packages/core`, `packages/contracts`, `packages/db`, `api/`, `worker/`, `web/`) with strict boundary parsing and integer currency math.</li><li>Dual-hierarchy auth (`api/src/http/google-auth.ts` + `otp-auth.ts`) backed by PostgreSQL Row-Level Security (`RLS`) and immutable audit logs.</li><li>Automated BOQ checker (`boqcheck/`) and declarative stage-gate definitions (`stage-gates/site_buildout_gates.yaml`).</li><li>Post-handover Facilities SLA &amp; SOS breach evaluator (`facilities_radar/sla_radar.py`) + synthetic database seed (`db/seeds/synthetic-seed.ts`).</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/tvastar-public.git
+cd tvastar-public
+pytest -q tests_platform/                   # verify stage-gate schema &amp; facilities SOS SLA radar
+pnpm install &amp;&amp; pnpm run test:unit          # run TypeScript core &amp; contract unit suites
+pnpm run db:migrate:dev &amp;&amp; pnpm run db:seed:synthetic
+pnpm run dev                                # launch API, worker, and web control tower</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>PORT</code></td><td><code>4000</code></td><td></td></tr><tr><td><code>DATABASE_URL</code></td><td><code>postgresql://postgres:postgres@localhost:5432/tvastar</code></td><td></td></tr><tr><td><code>REDIS_URL</code></td><td><code>redis://localhost:6379</code></td><td></td></tr><tr><td><code>STORAGE_PROVIDER</code></td><td><code>local</code></td><td></td></tr><tr><td><code>S3_BUCKET</code></td><td><code>tvastar-site-artifacts</code></td><td></td></tr><tr><td><code>HRMS_SYNC_URL</code></td><td><code>https://hrms.ops.example.org/api/employees</code></td><td></td></tr><tr><td><code>OTP_PROVIDER</code></td><td><code>console</code></td><td></td></tr><tr><td><code>SESSION_JWT_SECRET</code></td><td><code>replace_with_32_byte_random_secret</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source tvastar self hosted MIT</code></li><li><code>Tvastar github configurable .env</code></li><li><code>how to self host tvastar with docker python typescript</code></li><li><code>open source control tower reference architecture</code></li><li><code>open source retail operations reference architecture</code></li><li><code>open source site deployment reference architecture</code></li><li><code>open source facility management reference architecture</code></li><li><code>open source construction management reference architecture</code></li><li><code>open source boq reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">control-tower</span> <span class="tag">retail-operations</span> <span class="tag">site-deployment</span> <span class="tag">facility-management</span> <span class="tag">construction-management</span> <span class="tag">boq</span> <span class="tag">project-management</span> <span class="tag">typescript</span> <span class="tag">react</span> <span class="tag">open-source</span></div>
+</body>
+</html>

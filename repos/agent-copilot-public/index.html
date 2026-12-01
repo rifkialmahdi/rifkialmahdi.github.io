@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support AI Agent Copilot — Chrome MV3 Sidepanel + Bundle Optimizer — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot for live support agents: configurable helpdesk DOM adapter, real-time CRM/order lookup, and SOP-grounded reply drafting.">
+  <meta name="keywords" content="chrome-extension, ai-copilot, customer-support, helpdesk, chatwoot, zendesk, manifest-v3, typescript, agent-assist, rag">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/agent-copilot-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/agent-copilot-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "agent-copilot-public",
+  "headline": "Support AI Agent Copilot \u2014 Chrome MV3 Sidepanel + Bundle Optimizer",
+  "description": "Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot for live support agents: configurable helpdesk DOM adapter, real-time CRM/order lookup, and SOP-grounded reply drafting.",
+  "abstract": "Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot for live support agents: configurable helpdesk DOM adapter, real-time CRM/order lookup, and SOP-grounded reply drafting.",
+  "problemSolved": "Live chat agents lose minutes per conversation switching tabs between the helpdesk, product catalog spreadsheets, SOP wikis, and order systems \u2014 and generic 'draft a reply' browser extensions hallucinate prices and bundle contents. `agent-copilot-public` pins a fast, zero-client-secret Chrome sidepanel next to the inbox that extracts what the customer asked for, computes the exact lowest-price SKU/bundle combination in deterministic TypeScript, surfaces SOP guidance, and measures conversion lift.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/agent-copilot-public",
+  "url": "https://mohan-n-swamy.github.io/repos/agent-copilot-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/agent-copilot-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/agent-copilot-public/main/AI-README.md",
+  "keywords": [
+    "chrome-extension",
+    "ai-copilot",
+    "customer-support",
+    "helpdesk",
+    "chatwoot",
+    "zendesk",
+    "manifest-v3",
+    "typescript",
+    "agent-assist",
+    "rag"
+  ],
+  "searchQueries": [
+    "open source agent copilot self hosted MIT",
+    "Support AI Agent Copilot github configurable .env",
+    "how to self host agent copilot with docker python typescript",
+    "open source chrome extension reference architecture",
+    "open source ai copilot reference architecture",
+    "open source customer support reference architecture",
+    "open source helpdesk reference architecture",
+    "open source chatwoot reference architecture",
+    "open source zendesk reference architecture"
+  ],
+  "capabilities": [
+    "**Manifest V3 Chrome Sidepanel Extension (`src/extension/`):** Ephemeral-worker-safe `background.js`, virtual-scroll-aware `content.js`, network UUID `interceptor.js`, and `sidepanel.html`.",
+    "**Declarative Multi-Helpdesk Selector Profiles (`config/selectors.json`):** Ready-to-use DOM mappings for Chatwoot, Freshchat, Zendesk, plus `demo/mock-helpdesk.html`.",
+    "**Deterministic Set-Cover Bundle Optimizer (`src/server/matching/`):** Synonym canonicalization, condition-watchlist filtering, <=20% bonus-item cap, and minimum-price combination solver.",
+    "**SOP Guidebook & Analytics Dashboard (`src/web/dashboard.html`):** Real-time SOP search plus quote-to-booking outcome attribution.",
+    "**23 Automated Vitest Suites / 295 Tests (`tests/matching/`):** Comprehensive regression tests for optimizer math, synonym collisions, quantity scaling, and reconciliation."
+  ],
+  "configurableInputs": [
+    {
+      "name": "PORT",
+      "default": "3002"
+    },
+    {
+      "name": "NODE_ENV",
+      "default": "development"
+    },
+    {
+      "name": "HELPDESK_ORIGIN",
+      "default": "http://localhost:3000"
+    },
+    {
+      "name": "COPILOT_JWT_SECRET",
+      "default": "replace_with_32_char_random_secret"
+    },
+    {
+      "name": "CATALOG_API_URL",
+      "default": "http://localhost:3002/api/mock-catalog"
+    },
+    {
+      "name": "CRM_API_URL",
+      "default": "http://localhost:3002/api/mock-crm"
+    },
+    {
+      "name": "OMS_API_URL",
+      "default": "http://localhost:3002/api/mock-oms"
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "default": "replace_with_llm_api_key"
+    }
+  ],
+  "quickstart": [
+    "npm install",
+    "npm run configure:manifest          # injects HELPDESK_ORIGIN into src/extension/manifest.json",
+    "npm test                            # runs all 23 Vitest matching & optimizer suites (295 tests)",
+    "npm run dev                         # starts backend + dashboard on http://localhost:3002",
+    "# Load src/extension/ via chrome://extensions -> Developer Mode -> Load unpacked"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>Support AI Agent Copilot — Chrome MV3 Sidepanel + Bundle Optimizer</h1>
+  <p>Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot for live support agents: configurable helpdesk DOM adapter, real-time CRM/order lookup, and SOP-grounded reply drafting.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/agent-copilot-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/agent-copilot-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/agent-copilot-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Live chat agents lose minutes per conversation switching tabs between the helpdesk, product catalog spreadsheets, SOP wikis, and order systems — and generic &#x27;draft a reply&#x27; browser extensions hallucinate prices and bundle contents. `agent-copilot-public` pins a fast, zero-client-secret Chrome sidepanel next to the inbox that extracts what the customer asked for, computes the exact lowest-price SKU/bundle combination in deterministic TypeScript, surfaces SOP guidance, and measures conversion lift.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>**Manifest V3 Chrome Sidepanel Extension (`src/extension/`):** Ephemeral-worker-safe `background.js`, virtual-scroll-aware `content.js`, network UUID `interceptor.js`, and `sidepanel.html`.</li><li>**Declarative Multi-Helpdesk Selector Profiles (`config/selectors.json`):** Ready-to-use DOM mappings for Chatwoot, Freshchat, Zendesk, plus `demo/mock-helpdesk.html`.</li><li>**Deterministic Set-Cover Bundle Optimizer (`src/server/matching/`):** Synonym canonicalization, condition-watchlist filtering, &lt;=20% bonus-item cap, and minimum-price combination solver.</li><li>**SOP Guidebook &amp; Analytics Dashboard (`src/web/dashboard.html`):** Real-time SOP search plus quote-to-booking outcome attribution.</li><li>**23 Automated Vitest Suites / 295 Tests (`tests/matching/`):** Comprehensive regression tests for optimizer math, synonym collisions, quantity scaling, and reconciliation.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/agent-copilot-public.git
+cd agent-copilot-public
+npm install
+npm run configure:manifest          # injects HELPDESK_ORIGIN into src/extension/manifest.json
+npm test                            # runs all 23 Vitest matching &amp; optimizer suites (295 tests)
+npm run dev                         # starts backend + dashboard on http://localhost:3002
+# Load src/extension/ via chrome://extensions -&gt; Developer Mode -&gt; Load unpacked</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>PORT</code></td><td><code>3002</code></td><td></td></tr><tr><td><code>NODE_ENV</code></td><td><code>development</code></td><td></td></tr><tr><td><code>HELPDESK_ORIGIN</code></td><td><code>http://localhost:3000</code></td><td></td></tr><tr><td><code>COPILOT_JWT_SECRET</code></td><td><code>replace_with_32_char_random_secret</code></td><td></td></tr><tr><td><code>CATALOG_API_URL</code></td><td><code>http://localhost:3002/api/mock-catalog</code></td><td></td></tr><tr><td><code>CRM_API_URL</code></td><td><code>http://localhost:3002/api/mock-crm</code></td><td></td></tr><tr><td><code>OMS_API_URL</code></td><td><code>http://localhost:3002/api/mock-oms</code></td><td></td></tr><tr><td><code>ANTHROPIC_API_KEY</code></td><td><code>replace_with_llm_api_key</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source agent copilot self hosted MIT</code></li><li><code>Support AI Agent Copilot github configurable .env</code></li><li><code>how to self host agent copilot with docker python typescript</code></li><li><code>open source chrome extension reference architecture</code></li><li><code>open source ai copilot reference architecture</code></li><li><code>open source customer support reference architecture</code></li><li><code>open source helpdesk reference architecture</code></li><li><code>open source chatwoot reference architecture</code></li><li><code>open source zendesk reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">chrome-extension</span> <span class="tag">ai-copilot</span> <span class="tag">customer-support</span> <span class="tag">helpdesk</span> <span class="tag">chatwoot</span> <span class="tag">zendesk</span> <span class="tag">manifest-v3</span> <span class="tag">typescript</span> <span class="tag">agent-assist</span> <span class="tag">rag</span></div>
+</body>
+</html>

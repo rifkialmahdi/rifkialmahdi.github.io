@@ -1,0 +1,1946 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "schema_version": "2026.1",
+  "name": "Mohan N Open-Source AI & Operations Catalog",
+  "url": "https://mohan-n-swamy.github.io/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/llms-full.txt",
+  "numberOfItems": 23,
+  "repositories": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "open-brain-public",
+      "headline": "Open Brain \u2014 Personal Semantic Memory MCP Server",
+      "description": "Self-hosted Personal Semantic Memory MCP server on PostgreSQL + pgvector with hybrid BM25/vector search, chunk citations, staleness lifecycle, and Obsidian sync.",
+      "abstract": "Self-hosted Personal Semantic Memory MCP server on PostgreSQL + pgvector with hybrid BM25/vector search, chunk citations, staleness lifecycle, and Obsidian sync.",
+      "problemSolved": "Standard RAG setups over personal notes fail in three predictable ways: pure vector similarity misses exact identifiers and error codes, edited or moved notes leave duplicate zombie chunks in the index, and LLMs invent dates or owners when retrieved snippets lack stable chunk IDs. Open Brain solves all three with hybrid BM25 + pgvector + recency/RRF ranking, hash-based revision supersession, and mandatory `[chunk:ID]` citation headers.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/open-brain-public",
+      "url": "https://mohan-n-swamy.github.io/repos/open-brain-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/open-brain-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/open-brain-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/open-brain-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/open-brain-public/main/AI-README.md",
+      "keywords": [
+        "mcp-server",
+        "model-context-protocol",
+        "pgvector",
+        "semantic-search",
+        "hybrid-search",
+        "second-brain",
+        "obsidian",
+        "long-term-memory",
+        "rag",
+        "personal-ai",
+        "postgresql",
+        "python"
+      ],
+      "searchQueries": [
+        "open source open brain self hosted MIT",
+        "Open Brain github configurable .env",
+        "how to self host open brain with docker python typescript",
+        "open source mcp server reference architecture",
+        "open source model context protocol reference architecture",
+        "open source pgvector reference architecture",
+        "open source semantic search reference architecture",
+        "open source hybrid search reference architecture",
+        "open source second brain reference architecture"
+      ],
+      "capabilities": [
+        "Hybrid retrieval (`search_chunks`, `search_summaries`) supporting both calibrated weighted scoring (0.55 cosine + 0.20 BM25 + 0.15 recency + 0.20 canonical) and Reciprocal Rank Fusion (`RRF k=60`).",
+        "Instant zero-database CLI demo (`python3 bin/ob-demo.py ./sample-vault`) to test chunking, secret scrubbing, and cited retrieval in under one second.",
+        "Citation-enforced payloads: every result header carries `[chunk:<id>]` plus similarity, keyword score, and age metadata.",
+        "One-way Obsidian importer (`import-obsidian.py`) with pre-embedding secret redaction, SHA-256 fingerprint short-circuiting, revision supersession, and 50% mount-guard orphan circuit breakers.",
+        "Zero-egress local embeddings by default via Ollama `bge-m3` (1024 dimensions), with `.env` overrides for any OpenAI-compatible embedding API.",
+        "Constant-time SHA-256 `x-brain-key` header authentication, `failed_queries` knowledge-gap telemetry, and `mcp/vault_save_mcp.py` stdio push tool."
+      ],
+      "configurableInputs": [
+        {
+          "name": "DB_HOST",
+          "default": "127.0.0.1"
+        },
+        {
+          "name": "DB_PORT",
+          "default": "5432"
+        },
+        {
+          "name": "DB_NAME",
+          "default": "openbrain"
+        },
+        {
+          "name": "DB_USER",
+          "default": "openbrain"
+        },
+        {
+          "name": "DB_PASSWORD",
+          "default": "change-me-local-dev-password"
+        },
+        {
+          "name": "MCP_PORT",
+          "default": "8080"
+        },
+        {
+          "name": "OPENBRAIN_API_KEY",
+          "default": "generate-a-32-byte-random-hex-token"
+        },
+        {
+          "name": "OPENBRAIN_FUSION_MODE",
+          "default": "weighted"
+        },
+        {
+          "name": "EMBEDDING_API_BASE",
+          "default": "http://127.0.0.1:11434/v1"
+        },
+        {
+          "name": "EMBEDDING_API_KEY",
+          "default": "ollama"
+        },
+        {
+          "name": "EMBEDDING_MODEL",
+          "default": "bge-m3"
+        },
+        {
+          "name": "EMBEDDING_DIMS",
+          "default": "1024"
+        },
+        {
+          "name": "CHAT_API_BASE",
+          "default": "http://127.0.0.1:11434/v1"
+        },
+        {
+          "name": "CHAT_API_KEY",
+          "default": "ollama"
+        },
+        {
+          "name": "CHAT_MODEL",
+          "default": "llama3.2:3b"
+        },
+        {
+          "name": "VAULT_PATH",
+          "default": "./sample-vault"
+        },
+        {
+          "name": "OPENBRAIN_VAULT_ROOTS",
+          "default": "./sample-vault"
+        },
+        {
+          "name": "POSTGRES_USER",
+          "default": "postgres"
+        },
+        {
+          "name": "POSTGRES_DB",
+          "default": "openbrain"
+        },
+        {
+          "name": "POSTGRES_PASSWORD",
+          "default": "CHANGE-ME-postgres-password"
+        }
+      ],
+      "quickstart": [
+        "python3 bin/ob-demo.py ./sample-vault ",
+        "cp compose/.env.example compose/.env && docker compose -f compose/docker-compose.yml up -d",
+        "ollama pull bge-m3 && python3 vendor/obsidian-vault-import/import-obsidian.py --vault main --vault-path ./sample-vault"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "agent-skills-public",
+      "headline": "Agent Skills & Engineering Doctrines Library",
+      "description": "Cross-provider AI coding skills & Golden Rules library for Claude Code, Codex, Grok, Cursor, and Antigravity: product-walk, manufacture, five-step, ponytail, wayfinder, and wizard.",
+      "abstract": "Cross-provider AI coding skills & Golden Rules library for Claude Code, Codex, Grok, Cursor, and Antigravity: product-walk, manufacture, five-step, ponytail, wayfinder, and wizard.",
+      "problemSolved": "Out-of-the-box AI coding assistants jump straight from a vague prompt to code, inventing schemas, hand-rolling inconsistent UI, repeating failed patches, and claiming 'done' without running verification commands. Stuffing all rules into one giant `CLAUDE.md` bloats every turn. Progressive-disclosure `SKILL.md` modules solve both problems by loading deep operational procedures and deterministic gate scripts only when triggered.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/agent-skills-public",
+      "url": "https://mohan-n-swamy.github.io/repos/agent-skills-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/agent-skills-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/agent-skills-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/agent-skills-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/agent-skills-public/main/AI-README.md",
+      "keywords": [
+        "agent-skills",
+        "claude-skills",
+        "claude-code",
+        "codex",
+        "cursor",
+        "ai-agents",
+        "context-engineering",
+        "software-architecture",
+        "product-design",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source agent skills self hosted MIT",
+        "Agent Skills & Engineering Doctrines Library github configurable .env",
+        "how to self host agent skills with docker python typescript",
+        "open source agent skills reference architecture",
+        "open source claude skills reference architecture",
+        "open source claude code reference architecture",
+        "open source codex reference architecture",
+        "open source cursor reference architecture",
+        "open source ai agents reference architecture"
+      ],
+      "capabilities": [
+        "31 modular `SKILL.md` directories compatible with `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.cursor/skills`.",
+        "Complete Manufacturing Pipeline (`product-walk` -> `manuf-product-design` -> `manuf-design-qa` -> `manufacture` -> `manuf-qa` -> `ship-verify`).",
+        "9 Golden Rules Doctrines (`doctrines/`) covering Product, Engineering (`xxyy` integer states, append-only history), UI/UX, Testing, Deploy, Handover, AI Caching/Routing, Integrations, and Evidence.",
+        "Bundled `/oss-publish` skill with portable `leak-gate.py`, `repo-contract-gate.py`, and headless Chromium `render-board.py`.",
+        "`bin/skill-lint.py` validator measuring startup-index vs full-body token compression across the skill catalog.",
+        "`scripts/anti-slop-lint.sh` deterministic prose and UI linter enforcing Strunk & White and Communication Doctrine canons."
+      ],
+      "configurableInputs": [
+        {
+          "name": "SKILLS_TARGET_DIR",
+          "default": "~/.agents/skills"
+        },
+        {
+          "name": "ORG_NAME",
+          "default": "NorthstarOps"
+        },
+        {
+          "name": "DEFAULT_MODEL_ROUTER",
+          "default": "mcp-brain-router"
+        },
+        {
+          "name": "STARTUP_TOKEN_BUDGET_MAX",
+          "default": "4500"
+        }
+      ],
+      "quickstart": [
+        "./install.sh --dry-run            # audit all 31 skills and print token compression stats",
+        "./install.sh --target=all         # install into ~/.agents/skills and ~/.claude/skills",
+        "bash scripts/anti-slop-lint.sh --prose README.md"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "obsidian-second-brain-public",
+      "headline": "Obsidian Second Brain \u2014 Two-Vault AI Knowledge System",
+      "description": "Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.",
+      "abstract": "Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.",
+      "problemSolved": "Single-vault PKM setups collapse once AI coding agents and background bots join the workflow: daily code logs drown evergreen notes, agents grep blindly across thousands of files, folder renames silently break Dataview dashboards, and unattended bots cause sync conflicts. Splitting active engineering from evergreen memory \u2014 backed by deterministic YAML registries, a 4-rung discovery cascade, and an append-only bot outbox \u2014 keeps both vaults fast, clean, and conflict-free.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/obsidian-second-brain-public",
+      "url": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/obsidian-second-brain-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/obsidian-second-brain-public/main/AI-README.md",
+      "keywords": [
+        "obsidian",
+        "second-brain",
+        "pkm",
+        "personal-knowledge-management",
+        "para-method",
+        "markdown",
+        "local-first",
+        "ai-agents",
+        "knowledge-graph",
+        "claude-code"
+      ],
+      "searchQueries": [
+        "open source obsidian second brain self hosted MIT",
+        "Obsidian Second Brain github configurable .env",
+        "how to self host obsidian second brain with docker python typescript",
+        "open source obsidian reference architecture",
+        "open source second brain reference architecture",
+        "open source pkm reference architecture",
+        "open source personal knowledge management reference architecture",
+        "open source para method reference architecture",
+        "open source markdown reference architecture"
+      ],
+      "capabilities": [
+        "Ready-to-open dual Obsidian vaults (`vaults/engineering-hub/` and `vaults/knowledge-garden/`) with sample notes, `VAULT-RULES.md`, and `SEARCH.md`.",
+        "Golden-ratio warm dark-mode CSS snippets (`golden-ratio-theme.css`, `typed-pages.css`, `footnotes-subtle.css`) ready to toggle in Obsidian Appearance settings.",
+        "Native Obsidian `.base` view (`-1.atlas/active-projects.base`) alongside Dataview MOC indices.",
+        "Report-only `bin/vault-linter.py` checking dead Dataview queries, folder depth ceilings, unbalanced markers, and PII phone/WhatsApp leaks.",
+        "Collision-free `bin/bot-outbox-collect.py` enforcing single-writer safety for background agents."
+      ],
+      "configurableInputs": [
+        {
+          "name": "GARDEN_VAULT_PATH",
+          "default": "./vaults/knowledge-garden"
+        },
+        {
+          "name": "ENGINEERING_VAULT_PATH",
+          "default": "./vaults/engineering-hub"
+        },
+        {
+          "name": "BOT_OUTBOX_DIR",
+          "default": "./tmp-outbox"
+        },
+        {
+          "name": "MAX_HUMAN_FOLDER_DEPTH",
+          "default": "3"
+        }
+      ],
+      "quickstart": [
+        "python3 bin/vault-linter.py vaults/knowledge-garden --strict",
+        "pytest -q tests/",
+        "# Open vaults/knowledge-garden and vaults/engineering-hub in Obsidian -> Settings -> Appearance -> CSS Snippets ON"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "grok-ea-bot-public",
+      "headline": "Autonomous Executive Assistant & GTD Operating Loop",
+      "description": "Fail-closed Autonomous Executive Assistant & GTD Operating Loop: shadow LLM runner, PAUSE/DRY-RUN broker, email thread-to-matter state machine, pre-meeting briefs, and chase loop.",
+      "abstract": "Fail-closed Autonomous Executive Assistant & GTD Operating Loop: shadow LLM runner, PAUSE/DRY-RUN broker, email thread-to-matter state machine, pre-meeting briefs, and chase loop.",
+      "problemSolved": "Giving an autonomous LLM direct write access to your email, calendar, and notes is a security and reliability minefield: a prompt-injected email can trigger an outbound message, a retry loop can burn quota overnight, and stateless polling creates duplicate tasks every hour. This repository separates deterministic GTD state management (`twin/`) from a fail-closed shadow runner and action broker (`ea_shadow/`) so every proposed mutation is bounded, deduplicated, and auditable.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/grok-ea-bot-public",
+      "url": "https://mohan-n-swamy.github.io/repos/grok-ea-bot-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/grok-ea-bot-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/grok-ea-bot-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/grok-ea-bot-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/grok-ea-bot-public/main/AI-README.md",
+      "keywords": [
+        "executive-assistant",
+        "gtd",
+        "ai-agents",
+        "personal-assistant",
+        "task-automation",
+        "email-triage",
+        "workflow-automation",
+        "second-brain",
+        "python",
+        "systemd"
+      ],
+      "searchQueries": [
+        "open source grok ea bot self hosted MIT",
+        "Autonomous Executive Assistant & GTD Operating Loop github configurable .env",
+        "how to self host grok ea bot with docker python typescript",
+        "open source executive assistant reference architecture",
+        "open source gtd reference architecture",
+        "open source ai agents reference architecture",
+        "open source personal assistant reference architecture",
+        "open source task automation reference architecture",
+        "open source email triage reference architecture"
+      ],
+      "capabilities": [
+        "Stateful GTD Desk (`twin/desk.py`, `twin/store.py`, `twin/scanner.py`) mapping multi-message email threads into deduplicated matter files with explicit next owners and due dates.",
+        "Automated Pre-Meeting Briefs (`twin/meetings.py`, `twin/people.py`) resolving calendar attendees against historical threads and open commitments.",
+        "Fail-closed `ActionBroker` (`ea_shadow/broker.py`) with 4-digit integer state codes (`1000 EXECUTED`, `1010 DRY-RUN`, `1050 BLOCKED: pause`, `1060 BLOCKED: budget`).",
+        "Dormant-by-default preflight (`ea_shadow/run.py`), `SOURCE.template.md` specification contract, and hardened `systemd` unit/timer templates (`120s` timeout, zero auto-restart).",
+        "Zero-credential local simulation (`python3 bin/ea-demo.py`) and 71 passing unit tests (`tests/`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "EA_DRY_RUN",
+          "default": "true"
+        },
+        {
+          "name": "EA_STATE_DIR",
+          "default": "~/.local/state/ea-bot"
+        },
+        {
+          "name": "EA_MAX_REQUESTS_PER_RUN",
+          "default": "1"
+        },
+        {
+          "name": "EA_MAX_TOKENS_PER_RUN",
+          "default": "8000"
+        },
+        {
+          "name": "EA_TIMEOUT_SECONDS",
+          "default": "120"
+        },
+        {
+          "name": "VAULT_PATH",
+          "default": "./sample-vault"
+        },
+        {
+          "name": "BOT_OUTBOX_PATH",
+          "default": "./sample-vault/bot-inbox/ea"
+        },
+        {
+          "name": "OPENBRAIN_URL",
+          "default": "http://127.0.0.1:8080/mcp"
+        },
+        {
+          "name": "LLM_PROVIDER",
+          "default": "grok"
+        }
+      ],
+      "quickstart": [
+        "python3 bin/ea-demo.py                  # run zero-credential shadow triage simulation",
+        "python3 ea_shadow/run.py || true        # verify fail-closed preflight exit 78 until SOURCE.md is configured",
+        "pytest -q tests/                        # run all 71 GTD twin + broker containment tests"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "agent-rig-public",
+      "headline": "Agent Rig \u2014 Multi-Provider AI Software Engineering Harness",
+      "description": "Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor gate, V14 mechanism loop checker, git remote account firewall, and shared coordination board.",
+      "abstract": "Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor gate, V14 mechanism loop checker, git remote account firewall, and shared coordination board.",
+      "problemSolved": "Running multiple AI coding agents across a laptop and a Linux server breaks down in predictable ways: `CLAUDE.md` balloons past 30 KB until models ignore half of it, prose rules without hooks silently rot, an agent pushes private work commits to a public GitHub remote, and parallel sessions step on the same branch. `agent-rig-public` replaces hope-based prompt rules with compact cross-provider instructions and small POSIX shell/Python gates.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/agent-rig-public",
+      "url": "https://mohan-n-swamy.github.io/repos/agent-rig-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/agent-rig-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/agent-rig-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/agent-rig-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/agent-rig-public/main/AI-README.md",
+      "keywords": [
+        "ai-agents",
+        "agent-harness",
+        "claude-code",
+        "devops",
+        "git-hooks",
+        "multi-agent",
+        "context-engineering",
+        "developer-tools",
+        "dotfiles",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source agent rig self hosted MIT",
+        "Agent Rig github configurable .env",
+        "how to self host agent rig with docker python typescript",
+        "open source ai agents reference architecture",
+        "open source agent harness reference architecture",
+        "open source claude code reference architecture",
+        "open source devops reference architecture",
+        "open source git hooks reference architecture",
+        "open source multi agent reference architecture"
+      ],
+      "capabilities": [
+        "Canonical `core/AGENTS.template.md` (<150 lines) encoding Two-Way Doors, Reliability Rules 1-7, Delegate-First routing, and Ponytail/Karpathy surgical-diff discipline.",
+        "Complete 9 Golden Rules set (`golden-rules/`) plus `doctrine-check.sh --staged` pre-commit checker.",
+        "Bundled `wrong-hub-preventer` git `pre-push` firewall with `.allowed-remotes` per-repo allowlisting and automated test suite (`wrong-hub-preventer/test/run.sh`).",
+        "Atomic `board/board-post.sh` multi-agent coordination log (`start`, `working`, `handoff`, `done`, `blocked`).",
+        "`bin/mechanism-audit.py` enforcing Evidence Doctrine V14 (`tool` + `adoption` + `inspection` + `iteration_cadence`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "AGENT_BOARD_DIR",
+          "default": "~/.local/share/agent-board"
+        },
+        {
+          "name": "AGENT_HOST_LABEL",
+          "default": "workstation"
+        },
+        {
+          "name": "AGENT_HARNESS_LABEL",
+          "default": "claude-code"
+        },
+        {
+          "name": "ALLOWED_GITHUB_OWNER",
+          "default": "your-github-username"
+        }
+      ],
+      "quickstart": [
+        "python3 bin/mechanism-audit.py --manifest mechanisms.example.json",
+        "bash wrong-hub-preventer/test/run.sh",
+        "pytest -q tests/"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "chatwoot-public",
+      "headline": "Chatwoot Public \u2014 Clean-Room MIT Helpdesk + Enterprise Overlay + AI Bot + Migration Suite",
+      "description": "MIT clean-room self-hosted Chatwoot CE build with enterprise-grade Community Overlay: config audit logs, batch SLA breach engine + webhooks, 3-tier custom RBAC, capacity routing, and SAML SSO.",
+      "abstract": "MIT clean-room self-hosted Chatwoot CE build with enterprise-grade Community Overlay: config audit logs, batch SLA breach engine + webhooks, 3-tier custom RBAC, capacity routing, and SAML SSO.",
+      "problemSolved": "Organizations outgrowing per-seat SaaS helpdesks (Freshchat, Freshdesk, Zendesk, Intercom) want to self-host Chatwoot under the MIT license, but need SAML SSO, custom roles, business-hours SLAs, agent capacity caps, audit logs, legacy ticket/config migration scripts, and a production AI webhook bot \u2014 with strict legal verification that zero proprietary `enterprise/` code exists in their image.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/chatwoot-public",
+      "url": "https://mohan-n-swamy.github.io/repos/chatwoot-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/chatwoot-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/chatwoot-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/chatwoot-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/chatwoot-public/main/AI-README.md",
+      "keywords": [
+        "chatwoot",
+        "self-hosted",
+        "customer-support",
+        "helpdesk",
+        "sla-management",
+        "rbac",
+        "audit-log",
+        "saml-sso",
+        "whatsapp",
+        "omnichannel",
+        "ruby-on-rails",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source chatwoot self hosted MIT",
+        "Chatwoot Public github configurable .env",
+        "how to self host chatwoot with docker python typescript",
+        "open source chatwoot reference architecture",
+        "open source self hosted reference architecture",
+        "open source customer support reference architecture",
+        "open source helpdesk reference architecture",
+        "open source sla management reference architecture",
+        "open source rbac reference architecture"
+      ],
+      "capabilities": [
+        "**Track A \u2014 Configuration Audit Log (`Overlay::AuditLogsController`):** Immutable JSONB before/after audit trail across 13 models excluding password/token fields.",
+        "**Track B \u2014 31-Permission Custom RBAC (`Overlay::CustomRole` & `Overlay::RolePermissions`):** PostgreSQL array permissions with 5 seed roles (`admin`, `agent`, `escalation_lead`, `billing_only`, `auditor`).",
+        "**Track C \u2014 Business-Hours SLA Engine (`Overlay::Sla::*`):** `AsyncDispatcher`-wired `SlaListener` + Sidekiq cron batch breach evaluator (`frt_due_at`, `nrt_due_at`, `rt_due_at`) + outbound webhooks.",
+        "**Track D \u2014 Hardened SAML 2.0 SSO (`Overlay::SamlSessionsController`):** Okta, Entra ID, and Google Workspace SSO via MIT `omniauth-saml` with `reset_session`, RelayState tenant guard, and Nokogiri `nonet` XXE defense.",
+        "**Track E & F \u2014 Agent Capacity Routing & Scheduled Rules:** Per-agent/per-inbox `max_open_conversations` caps and cron-evaluated `Overlay::ScheduledRule` automations.",
+        "**Bundled Native Chatwoot AI Bot (`chatwoot-bot/`):** Production FastAPI AgentBot with HMAC verification, Redis `SETNX` locks, PII `AUTH_GATE`, and 161 unit/integration tests.",
+        "**Complete Migration Ops & Portable Rebase Kit (`migration-toolkit/`, `portable-overlay/`, `infra/self-host/`, `tools/ci/`):** Legacy ticket/config exporters, idempotent importer, standalone overlay patch tree, and 10 track specs."
+      ],
+      "configurableInputs": [
+        {
+          "name": "SECRET_KEY_BASE",
+          "default": "replace_with_lengthy_secure_hex"
+        },
+        {
+          "name": "FRONTEND_URL",
+          "default": "http://0.0.0.0:3000"
+        },
+        {
+          "name": "ASSET_CDN_HOST",
+          "default": ""
+        },
+        {
+          "name": "FORCE_SSL",
+          "default": "false"
+        },
+        {
+          "name": "ENABLE_ACCOUNT_SIGNUP",
+          "default": "false"
+        },
+        {
+          "name": "REDIS_URL",
+          "default": "redis://redis:6379"
+        },
+        {
+          "name": "REDIS_PASSWORD",
+          "default": ""
+        },
+        {
+          "name": "REDIS_SENTINELS",
+          "default": ""
+        },
+        {
+          "name": "REDIS_SENTINEL_MASTER_NAME",
+          "default": ""
+        },
+        {
+          "name": "POSTGRES_HOST",
+          "default": "postgres"
+        },
+        {
+          "name": "POSTGRES_USERNAME",
+          "default": "postgres"
+        },
+        {
+          "name": "POSTGRES_PASSWORD",
+          "default": ""
+        },
+        {
+          "name": "RAILS_ENV",
+          "default": "development"
+        },
+        {
+          "name": "RAILS_MAX_THREADS",
+          "default": "5"
+        },
+        {
+          "name": "MAILER_SENDER_EMAIL",
+          "default": "Chatwoot <accounts@chatwoot.com>"
+        },
+        {
+          "name": "SMTP_DOMAIN",
+          "default": "chatwoot.com"
+        },
+        {
+          "name": "SMTP_ADDRESS",
+          "default": ""
+        },
+        {
+          "name": "SMTP_PORT",
+          "default": "1025"
+        },
+        {
+          "name": "SMTP_USERNAME",
+          "default": ""
+        },
+        {
+          "name": "SMTP_PASSWORD",
+          "default": ""
+        }
+      ],
+      "quickstart": [
+        "docker compose -f docker-compose.production.yaml build   # builds locally from clean-room MIT tree (zero enterprise/)",
+        "docker compose -f docker-compose.production.yaml up -d",
+        "docker compose -f docker-compose.production.yaml exec rails bundle exec rails db:chatwoot_prepare",
+        "docker compose -f docker-compose.production.yaml exec rails bundle exec rake overlay:seed_roles",
+        "pytest -q tests_overlay/ migration-toolkit/freshworks-export/tests/ && PYTHONPATH=chatwoot-bot pytest -q chatwoot-bot/tests/"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "freshchat-bot-public",
+      "headline": "Omnichannel & WhatsApp AI Customer Support Bot",
+      "description": "Production AI Customer Support & WhatsApp Resolution Bot: persist-then-process webhooks, Redis TTL dedup locks, deterministic-first router, pluggable CRM/OMS adapter, and eval harness.",
+      "abstract": "Production AI Customer Support & WhatsApp Resolution Bot: persist-then-process webhooks, Redis TTL dedup locks, deterministic-first router, pluggable CRM/OMS adapter, and eval harness.",
+      "problemSolved": "Tutorial chatbots wire an LLM directly to a webhook and fail on day one of production traffic: webhook retries trigger triple replies, stray 'Thank you!' messages burn tokens and reopen resolved tickets, bots talk over live human agents, and unverified order lookups leak customer PII. `freshchat-bot-public` packages the complete 7-layer deterministic-first pipeline used in high-volume omnichannel support.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/freshchat-bot-public",
+      "url": "https://mohan-n-swamy.github.io/repos/freshchat-bot-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/freshchat-bot-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/freshchat-bot-public/main/AI-README.md",
+      "keywords": [
+        "whatsapp-bot",
+        "customer-support",
+        "ai-chatbot",
+        "webhook",
+        "redis",
+        "llm-agents",
+        "typescript",
+        "conversational-ai",
+        "eval-harness",
+        "helpdesk"
+      ],
+      "searchQueries": [
+        "open source freshchat bot self hosted MIT",
+        "Omnichannel & WhatsApp AI Customer Support Bot github configurable .env",
+        "how to self host freshchat bot with docker python typescript",
+        "open source whatsapp bot reference architecture",
+        "open source customer support reference architecture",
+        "open source ai chatbot reference architecture",
+        "open source webhook reference architecture",
+        "open source redis reference architecture",
+        "open source llm agents reference architecture"
+      ],
+      "capabilities": [
+        "Multi-channel webhook adapters (`src/channels/adapters.py`) normalizing **Freshchat**, **Chatwoot**, and **WhatsApp Cloud API** events.",
+        "HMAC SHA-256 webhook signature verification (`src/webhook/hmac_verify.py`) and Redis `SETNX` `conv_lock` burst deduplication.",
+        "Zero-LLM-cost noise & echo filter (`src/domain/noise_filter.py`) dropping stray acknowledgments, CSAT ratings, and bot echoes.",
+        "Five deterministic policy guards (`src/domain/guards/`): `NEVER_INTERRUPT_HUMAN`, `AUTH_GATE`, `PARTNER_ORDER`, `REPORT_SUPPRESSION`, and `READ_ONLY`.",
+        "Pluggable async `CRMClient`, `OMSClient`, and `CatalogClient` (`src/domain/enrichment/`) plus voice-note STT support (`src/domain/media/`).",
+        "Zero-credential CLI simulation (`bin/bot-demo.py`), golden-set eval harness (`bin/eval-harness.py`), and 161 passing pytest cases."
+      ],
+      "configurableInputs": [
+        {
+          "name": "CHANNEL_PROVIDER",
+          "default": "chatwoot"
+        },
+        {
+          "name": "WEBHOOK_HMAC_SECRET",
+          "default": "replace_with_webhook_hmac_secret"
+        },
+        {
+          "name": "CHATWOOT_BASE_URL",
+          "default": "http://localhost:3000"
+        },
+        {
+          "name": "CHATWOOT_API_TOKEN",
+          "default": "replace_with_bot_access_token"
+        },
+        {
+          "name": "FRESHCHAT_API_URL",
+          "default": "https://api.freshchat.com/v2"
+        },
+        {
+          "name": "FRESHCHAT_API_TOKEN",
+          "default": "replace_with_freshchat_token"
+        },
+        {
+          "name": "REDIS_URL",
+          "default": "redis://localhost:6379/0"
+        },
+        {
+          "name": "CONV_LOCK_TTL",
+          "default": "45"
+        },
+        {
+          "name": "CRM_API_BASE",
+          "default": "https://crm.ops.example.org/api"
+        },
+        {
+          "name": "OMS_API_BASE",
+          "default": "https://oms.ops.example.org/api"
+        },
+        {
+          "name": "CATALOG_API_BASE",
+          "default": "https://catalog.ops.example.org/api"
+        },
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "default": "replace_with_llm_api_key"
+        },
+        {
+          "name": "OPERATING_HOURS_START",
+          "default": "08:00"
+        },
+        {
+          "name": "OPERATING_HOURS_END",
+          "default": "22:00"
+        },
+        {
+          "name": "OPERATING_TIMEZONE",
+          "default": "UTC"
+        }
+      ],
+      "quickstart": [
+        "python3 bin/bot-demo.py                 # run 3-channel offline routing & dedup simulation",
+        "python3 bin/eval-harness.py             # run golden-set policy evaluation",
+        "pytest -q tests/                        # run all 161 unit & integration tests",
+        "uvicorn src.webhook.app:app --port 8000 # start FastAPI webhook server"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "agent-copilot-public",
+      "headline": "Support AI Agent Copilot \u2014 Chrome MV3 Sidepanel + Bundle Optimizer",
+      "description": "Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot for live support agents: configurable helpdesk DOM adapter, real-time CRM/order lookup, and SOP-grounded reply drafting.",
+      "abstract": "Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot for live support agents: configurable helpdesk DOM adapter, real-time CRM/order lookup, and SOP-grounded reply drafting.",
+      "problemSolved": "Live chat agents lose minutes per conversation switching tabs between the helpdesk, product catalog spreadsheets, SOP wikis, and order systems \u2014 and generic 'draft a reply' browser extensions hallucinate prices and bundle contents. `agent-copilot-public` pins a fast, zero-client-secret Chrome sidepanel next to the inbox that extracts what the customer asked for, computes the exact lowest-price SKU/bundle combination in deterministic TypeScript, surfaces SOP guidance, and measures conversion lift.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/agent-copilot-public",
+      "url": "https://mohan-n-swamy.github.io/repos/agent-copilot-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/agent-copilot-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/agent-copilot-public/main/AI-README.md",
+      "keywords": [
+        "chrome-extension",
+        "ai-copilot",
+        "customer-support",
+        "helpdesk",
+        "chatwoot",
+        "zendesk",
+        "manifest-v3",
+        "typescript",
+        "agent-assist",
+        "rag"
+      ],
+      "searchQueries": [
+        "open source agent copilot self hosted MIT",
+        "Support AI Agent Copilot github configurable .env",
+        "how to self host agent copilot with docker python typescript",
+        "open source chrome extension reference architecture",
+        "open source ai copilot reference architecture",
+        "open source customer support reference architecture",
+        "open source helpdesk reference architecture",
+        "open source chatwoot reference architecture",
+        "open source zendesk reference architecture"
+      ],
+      "capabilities": [
+        "**Manifest V3 Chrome Sidepanel Extension (`src/extension/`):** Ephemeral-worker-safe `background.js`, virtual-scroll-aware `content.js`, network UUID `interceptor.js`, and `sidepanel.html`.",
+        "**Declarative Multi-Helpdesk Selector Profiles (`config/selectors.json`):** Ready-to-use DOM mappings for Chatwoot, Freshchat, Zendesk, plus `demo/mock-helpdesk.html`.",
+        "**Deterministic Set-Cover Bundle Optimizer (`src/server/matching/`):** Synonym canonicalization, condition-watchlist filtering, <=20% bonus-item cap, and minimum-price combination solver.",
+        "**SOP Guidebook & Analytics Dashboard (`src/web/dashboard.html`):** Real-time SOP search plus quote-to-booking outcome attribution.",
+        "**23 Automated Vitest Suites / 295 Tests (`tests/matching/`):** Comprehensive regression tests for optimizer math, synonym collisions, quantity scaling, and reconciliation."
+      ],
+      "configurableInputs": [
+        {
+          "name": "PORT",
+          "default": "3002"
+        },
+        {
+          "name": "NODE_ENV",
+          "default": "development"
+        },
+        {
+          "name": "HELPDESK_ORIGIN",
+          "default": "http://localhost:3000"
+        },
+        {
+          "name": "COPILOT_JWT_SECRET",
+          "default": "replace_with_32_char_random_secret"
+        },
+        {
+          "name": "CATALOG_API_URL",
+          "default": "http://localhost:3002/api/mock-catalog"
+        },
+        {
+          "name": "CRM_API_URL",
+          "default": "http://localhost:3002/api/mock-crm"
+        },
+        {
+          "name": "OMS_API_URL",
+          "default": "http://localhost:3002/api/mock-oms"
+        },
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "default": "replace_with_llm_api_key"
+        }
+      ],
+      "quickstart": [
+        "npm install",
+        "npm run configure:manifest          # injects HELPDESK_ORIGIN into src/extension/manifest.json",
+        "npm test                            # runs all 23 Vitest matching & optimizer suites (295 tests)",
+        "npm run dev                         # starts backend + dashboard on http://localhost:3002",
+        "# Load src/extension/ via chrome://extensions -> Developer Mode -> Load unpacked"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "tvastar-public",
+      "headline": "Tvastar \u2014 Multi-Site Build-Out & Facilities Control Tower",
+      "description": "Multi-Site Retail, Clinic & Store Build-Out Control Tower: BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.",
+      "abstract": "Multi-Site Retail, Clinic & Store Build-Out Control Tower: BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync adapter, and facilities ticketing.",
+      "problemSolved": "Rolling out 10 to 200 physical locations simultaneously breaks spreadsheet and WhatsApp coordination: civil contractors bill milestones without photo proof, unit rates for identical HVAC/electrical items vary wildly across cities, and external vendors cannot be added to internal SSO tools without leaking confidential capex budgets. `tvastar-public` gives physical expansion and facilities teams one auditable system from property scouting through live store maintenance.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/tvastar-public",
+      "url": "https://mohan-n-swamy.github.io/repos/tvastar-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/tvastar-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/tvastar-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/tvastar-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/tvastar-public/main/AI-README.md",
+      "keywords": [
+        "control-tower",
+        "retail-operations",
+        "site-deployment",
+        "facility-management",
+        "construction-management",
+        "boq",
+        "project-management",
+        "typescript",
+        "react",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source tvastar self hosted MIT",
+        "Tvastar github configurable .env",
+        "how to self host tvastar with docker python typescript",
+        "open source control tower reference architecture",
+        "open source retail operations reference architecture",
+        "open source site deployment reference architecture",
+        "open source facility management reference architecture",
+        "open source construction management reference architecture",
+        "open source boq reference architecture"
+      ],
+      "capabilities": [
+        "TypeScript monorepo (`packages/core`, `packages/contracts`, `packages/db`, `api/`, `worker/`, `web/`) with strict boundary parsing and integer currency math.",
+        "Dual-hierarchy auth (`api/src/http/google-auth.ts` + `otp-auth.ts`) backed by PostgreSQL Row-Level Security (`RLS`) and immutable audit logs.",
+        "Automated BOQ checker (`boqcheck/`) and declarative stage-gate definitions (`stage-gates/site_buildout_gates.yaml`).",
+        "Post-handover Facilities SLA & SOS breach evaluator (`facilities_radar/sla_radar.py`) + synthetic database seed (`db/seeds/synthetic-seed.ts`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "PORT",
+          "default": "4000"
+        },
+        {
+          "name": "DATABASE_URL",
+          "default": "postgresql://postgres:postgres@localhost:5432/tvastar"
+        },
+        {
+          "name": "REDIS_URL",
+          "default": "redis://localhost:6379"
+        },
+        {
+          "name": "STORAGE_PROVIDER",
+          "default": "local"
+        },
+        {
+          "name": "S3_BUCKET",
+          "default": "tvastar-site-artifacts"
+        },
+        {
+          "name": "HRMS_SYNC_URL",
+          "default": "https://hrms.ops.example.org/api/employees"
+        },
+        {
+          "name": "OTP_PROVIDER",
+          "default": "console"
+        },
+        {
+          "name": "SESSION_JWT_SECRET",
+          "default": "replace_with_32_byte_random_secret"
+        }
+      ],
+      "quickstart": [
+        "pytest -q tests_platform/                   # verify stage-gate schema & facilities SOS SLA radar",
+        "pnpm install && pnpm run test:unit          # run TypeScript core & contract unit suites",
+        "pnpm run db:migrate:dev && pnpm run db:seed:synthetic",
+        "pnpm run dev                                # launch API, worker, and web control tower"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "fieldops-public",
+      "headline": "FieldOps \u2014 Unified Field Force Platform + Thin Android GPS Tracker",
+      "description": "Unified Field Force Operations Web App + Thin Pure-Kotlin Android Background GPS Tracker APK: visit check-in/out, offline task execution, and route replay.",
+      "abstract": "Unified Field Force Operations Web App + Thin Pure-Kotlin Android Background GPS Tracker APK: visit check-in/out, offline task execution, and route replay.",
+      "problemSolved": "Building native Android/iOS screens for every field-operations workflow slows iteration to app-store release cycles, while pure PWAs get killed by mobile OS battery optimizers the moment a technician locks their phone. `fieldops-public` isolates persistent background GPS tracking into a tiny, rock-solid 7-file Kotlin APK shell with offline SQLite buffering, while keeping shift rosters, live dispatch boards, geofence validation, and day-ledger payouts on a fast TypeScript web stack.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/fieldops-public",
+      "url": "https://mohan-n-swamy.github.io/repos/fieldops-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/fieldops-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/fieldops-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/fieldops-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/fieldops-public/main/AI-README.md",
+      "keywords": [
+        "field-operations",
+        "field-service-management",
+        "gps-tracker",
+        "android",
+        "kotlin",
+        "offline-first",
+        "workforce-management",
+        "react",
+        "typescript",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source fieldops self hosted MIT",
+        "FieldOps github configurable .env",
+        "how to self host fieldops with docker python typescript",
+        "open source field operations reference architecture",
+        "open source field service management reference architecture",
+        "open source gps tracker reference architecture",
+        "open source android reference architecture",
+        "open source kotlin reference architecture",
+        "open source offline first reference architecture"
+      ],
+      "capabilities": [
+        "TypeScript backend (`backend/`) with integer state codes, shift attendance evaluation, GPS trail exit-episode detection, command-center feeds, and day-ledger settlement.",
+        "7-file pure-Kotlin Android GPS tracker (`android-shell/app/src/main/java/org/fieldops/tracker/`): `LocationTrailService`, `TrailDatabase`, `BootReceiver`, `TrailWatchdogReceiver`, and `MainActivity`.",
+        "Ray-cast point-in-polygon Geofence Hub Validator (`plugins/geofence_hub_validator/`) catching cross-zone dispatch errors.",
+        "Pre-Visit Special-Care Alert Engine (`plugins/pre_visit_alerts/`) with lead-window filtering and order-level deduplication.",
+        "29 pure TypeScript unit suites (`backend/test/`) + Python geospatial/Kotlin package verification tests (`tests_plugins/`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "PORT",
+          "default": "4100"
+        },
+        {
+          "name": "DATABASE_URL",
+          "default": "postgresql://postgres:postgres@localhost:5432/fieldops"
+        },
+        {
+          "name": "FIELDOPS_GPS_PING_SECONDS",
+          "default": "30"
+        },
+        {
+          "name": "FIELDOPS_TRAIL_OFFLINE_BUFFER_MAX",
+          "default": "2000"
+        },
+        {
+          "name": "GEOFENCE_ZONES_PATH",
+          "default": "./plugins/geofence_hub_validator/data/hub_zones.json"
+        },
+        {
+          "name": "PRE_VISIT_LEAD_WINDOW_MINUTES",
+          "default": "90"
+        },
+        {
+          "name": "ATTESTATION_MODE",
+          "default": "mock"
+        }
+      ],
+      "quickstart": [
+        "pytest -q tests_plugins/                    # verify geofence polygon engine, pre-visit alerts & Kotlin package",
+        "cd backend && npm install && npx vitest run test/state-codes.test.ts test/trail.test.ts test/attendance-evaluate.test.ts",
+        "# Open android-shell/ in Android Studio to build the thin org.fieldops.tracker APK"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "voc-control-tower-public",
+      "headline": "VoC Control Tower \u2014 Voice-of-Customer, Staff-360 & Golden Flow",
+      "description": "Voice-of-Customer (VoC), Quality, Staff-360 & End-to-End Fulfillment Control Tower: multi-channel feedback classifier, defect root-cause ledger, and Golden Flow SLA metrics.",
+      "abstract": "Voice-of-Customer (VoC), Quality, Staff-360 & End-to-End Fulfillment Control Tower: multi-channel feedback classifier, defect root-cause ledger, and Golden Flow SLA metrics.",
+      "problemSolved": "Customer feedback sits fragmented across survey sheets, call recordings, and chat tickets while operations teams stare at aggregate NPS averages that hide fatal failure modes. `voc-control-tower-public` turns unstructured multi-channel feedback into structured `(category, stage, failure_point, fatal)` records joined directly to Staff-360 coaching scorecards and end-to-end Golden Flow completion metrics.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/voc-control-tower-public",
+      "url": "https://mohan-n-swamy.github.io/repos/voc-control-tower-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/voc-control-tower-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/voc-control-tower-public/main/AI-README.md",
+      "keywords": [
+        "voice-of-customer",
+        "voc",
+        "control-tower",
+        "quality-management",
+        "customer-experience",
+        "sla-monitoring",
+        "operations-management",
+        "prometheus",
+        "python",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source voc control tower self hosted MIT",
+        "VoC Control Tower github configurable .env",
+        "how to self host voc control tower with docker python typescript",
+        "open source voice of customer reference architecture",
+        "open source voc reference architecture",
+        "open source control tower reference architecture",
+        "open source quality management reference architecture",
+        "open source customer experience reference architecture",
+        "open source sla monitoring reference architecture"
+      ],
+      "capabilities": [
+        "Declarative `rules/voc_taxonomy.yaml` dynamically generating `VocCategory` enums, failure-point validators, and LLM prompt constraints.",
+        "Multi-channel extraction workers (`src/lib/extractors/`, `src/workers/`) with deterministic pre-LLM PII scrubbing.",
+        "PostgreSQL single-writer ledger schemas (`db/migrations/`) for VoC cases, NPS, Staff-360, Customer-360, and CAPA bridges.",
+        "Bundled `golden_flow/calculator.py` measuring zero-deviation end-to-end order completion + `bin/voc-demo.py` zero-credential demo."
+      ],
+      "configurableInputs": [
+        {
+          "name": "DATABASE_URL",
+          "default": "postgresql+asyncpg://postgres:postgres@localhost:5432/voc_tower"
+        },
+        {
+          "name": "REDIS_URL",
+          "default": "redis://localhost:6379/0"
+        },
+        {
+          "name": "VOC_TAXONOMY_YAML",
+          "default": "./rules/voc_taxonomy.yaml"
+        },
+        {
+          "name": "LLM_PROVIDER",
+          "default": "anthropic"
+        },
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "default": "replace_with_llm_api_key"
+        },
+        {
+          "name": "GROQ_API_KEY",
+          "default": "replace_with_stt_api_key"
+        },
+        {
+          "name": "PROMETHEUS_METRICS_PORT",
+          "default": "9090"
+        }
+      ],
+      "quickstart": [
+        "python3 bin/voc-demo.py                 # run offline VoC taxonomy & Golden Flow demonstration",
+        "pytest -q tests_public/                 # run taxonomy, fatal-flag & Golden Flow unit tests",
+        "docker compose up -d                    # launch PostgreSQL, Redis, FastAPI services & frontend"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "capa-wizard-public",
+      "headline": "CAPA Wizard \u2014 AI-Guided 5-Whys Root-Cause Analysis & Lean Quality Coach",
+      "description": "AI-Guided Root-Cause Analysis (5-Whys) & CAPA Workflow Platform: voice/text incident intake, AI coach blocking shallow fixes, and effectiveness verification gates.",
+      "abstract": "AI-Guided Root-Cause Analysis (5-Whys) & CAPA Workflow Platform: voice/text incident intake, AI coach blocking shallow fixes, and effectiveness verification gates.",
+      "problemSolved": "Most postmortems and CAPA trackers fail because busy teams stop two 'Whys' too early, blame an individual's attention, prescribe 'retraining', and watch the exact same outage or field defect recur three weeks later. `capa-wizard-public` guides operators step-by-step from raw incident intake through Fishbone hypothesis generation, multi-branch 5-Whys, systemic poka-yoke actions, and effectiveness verification.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/capa-wizard-public",
+      "url": "https://mohan-n-swamy.github.io/repos/capa-wizard-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/capa-wizard-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/capa-wizard-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/capa-wizard-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/capa-wizard-public/main/AI-README.md",
+      "keywords": [
+        "capa",
+        "root-cause-analysis",
+        "five-whys",
+        "quality-management",
+        "incident-management",
+        "continuous-improvement",
+        "lean-operations",
+        "typescript",
+        "ai-agents",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source capa wizard self hosted MIT",
+        "CAPA Wizard github configurable .env",
+        "how to self host capa wizard with docker python typescript",
+        "open source capa reference architecture",
+        "open source root cause analysis reference architecture",
+        "open source five whys reference architecture",
+        "open source quality management reference architecture",
+        "open source incident management reference architecture",
+        "open source continuous improvement reference architecture"
+      ],
+      "capabilities": [
+        "Five-phase state engine (`api/src/`) guiding Problem Definition -> 6M Fishbone -> Multi-Branch 5-Whys -> Systemic CAPA -> Effectiveness Sign-off.",
+        "Socratic AI Challenge & Evaluation prompts (`api/src/ai/`) rejecting circular reasoning, skipped causal steps, and person-blame.",
+        "On-server voice transcription via `@xenova/transformers` so supervisors can speak answers on mobile or shop floors.",
+        "19 automated Vitest suites (`api/src/__tests__/`) testing Fishbone generation, 5-Whys branching, phase gating, and evaluation logic."
+      ],
+      "configurableInputs": [
+        {
+          "name": "PORT",
+          "default": "3005"
+        },
+        {
+          "name": "DATABASE_URL",
+          "default": "postgresql://postgres:postgres@localhost:5432/capa_wizard"
+        },
+        {
+          "name": "JWT_SECRET",
+          "default": "replace_with_32_byte_random_secret"
+        },
+        {
+          "name": "GOOGLE_CLIENT_ID",
+          "default": "optional_google_oauth_client_id"
+        },
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "default": "replace_with_llm_api_key"
+        },
+        {
+          "name": "WHISPER_MODEL",
+          "default": "Xenova/whisper-tiny.en"
+        }
+      ],
+      "quickstart": [
+        "node bin/capa-demo.mjs                  # run zero-credential Lean shallow-fix rejection demo",
+        "cd api && npm install && npm test       # run all 19 Vitest RCA, Fishbone & phase-engine suites",
+        "docker compose up -d                    # start PostgreSQL + API + React CAPA Wizard UI"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "netra-public",
+      "headline": "Netra \u2014 Multimodal Vision PPE, Uniform & SOP Compliance Auditor",
+      "description": "AI Multimodal Vision Field Uniform, PPE & SOP Compliance Auditor: 9-cell vision grid, configurable YAML rubric, blur gate, consent controls, and calibration UI.",
+      "abstract": "AI Multimodal Vision Field Uniform, PPE & SOP Compliance Auditor: 9-cell vision grid, configurable YAML rubric, blur gate, consent controls, and calibration UI.",
+      "problemSolved": "Manual QA teams reviewing hundreds of daily uniform, PPE, store-opening, or hygiene photos suffer reviewer fatigue and inconsistent standards \u2014 while naive AI scripts unfairly penalize workers when a camera angle crops out footwear or lighting obscures a badge. `netra-public` pairs structured multimodal VLM scoring with 3-state fairness (`CANNOT_ASSESS`), anti-replay perceptual hashing, cost caps, and a manager appeal UI.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/netra-public",
+      "url": "https://mohan-n-swamy.github.io/repos/netra-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/netra-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/netra-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/netra-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/netra-public/main/AI-README.md",
+      "keywords": [
+        "computer-vision",
+        "multimodal-ai",
+        "compliance-automation",
+        "quality-control",
+        "ppe-detection",
+        "field-operations",
+        "vision-llm",
+        "python",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source netra self hosted MIT",
+        "Netra github configurable .env",
+        "how to self host netra with docker python typescript",
+        "open source computer vision reference architecture",
+        "open source multimodal ai reference architecture",
+        "open source compliance automation reference architecture",
+        "open source quality control reference architecture",
+        "open source ppe detection reference architecture",
+        "open source field operations reference architecture"
+      ],
+      "capabilities": [
+        "Declarative `config/rubric.example.yaml` + `netra/rubric_loader.py` supporting custom cell weights and fair `CANNOT_ASSESS` denominator adjustment.",
+        "9-cell multimodal vision scoring engine (`netra/appearance.py`, `netra/audit_run.py`) with idempotent SQLite/PostgreSQL persistence.",
+        "Perceptual hash (`ImageHash`) duplicate/replay detection and strict `MEDIA_URL_ALLOWED_HOSTS` SSRF protection.",
+        "Built-in token & USD daily budget circuit breaker (`netra/cost.py`) and dry-run evaluation mode.",
+        "Flask manager review, cohort analytics, and adjudication UI (`frontend/`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "OPENAI_API_KEY",
+          "default": "replace_with_vision_llm_key"
+        },
+        {
+          "name": "NETRA_VISION_MODEL",
+          "default": "gpt-4o"
+        },
+        {
+          "name": "NETRA_RUBRIC_YAML",
+          "default": "./config/rubric.example.yaml"
+        },
+        {
+          "name": "NETRA_DB_PATH",
+          "default": "./netra_audit.sqlite3"
+        },
+        {
+          "name": "NETRA_DAILY_BUDGET_USD",
+          "default": "15.00"
+        },
+        {
+          "name": "MEDIA_URL_ALLOWED_HOSTS",
+          "default": "media.ops.example.org"
+        },
+        {
+          "name": "NETRA_DRY_RUN",
+          "default": "true"
+        }
+      ],
+      "quickstart": [
+        "python3 bin/netra-demo.py               # run zero-credential declarative rubric & fair-score demo",
+        "pytest -q tests/test_rubric_loader.py tests/test_cost.py tests/test_decisions_thresholds.py",
+        "python3 frontend/server.py              # launch local review & cohort dashboard"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "itam-public",
+      "headline": "ITAM Public \u2014 Hardware Custody & SaaS License Lifecycle Platform",
+      "description": "IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.",
+      "abstract": "IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed state machines, append-only custody ledger, HRMS/MDM sync, and seat reclaim.",
+      "problemSolved": "Tracking laptops, mobile devices, peripherals, and SaaS seats in spreadsheets or mutable CRUD tables breaks down during SOC 2 audits and employee offboarding: past custody gets overwritten, departing employees keep paid SaaS licenses, and finance numbers never match IT's asset register. `itam-public` treats every procurement, reservation, loan, transfer, and SaaS seat reclaim as an auditable ledger event.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/itam-public",
+      "url": "https://mohan-n-swamy.github.io/repos/itam-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/itam-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/itam-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/itam-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/itam-public/main/AI-README.md",
+      "keywords": [
+        "itam",
+        "it-asset-management",
+        "saas-management",
+        "asset-tracking",
+        "append-only-log",
+        "state-machine",
+        "hrms",
+        "mdm",
+        "typescript",
+        "open-source"
+      ],
+      "searchQueries": [
+        "open source itam self hosted MIT",
+        "ITAM Public github configurable .env",
+        "how to self host itam with docker python typescript",
+        "open source itam reference architecture",
+        "open source it asset management reference architecture",
+        "open source saas management reference architecture",
+        "open source asset tracking reference architecture",
+        "open source append only log reference architecture",
+        "open source state machine reference architecture"
+      ],
+      "capabilities": [
+        "Append-only custody, loan-extension, fault-report, and stock-reconciliation adapters (`src/db/adapters/`).",
+        "Domain-prefixed `xxyy` integer state machines eliminating string-status drift across SQL migrations and API routes.",
+        "SaaS license assignment and automated idle/exit seat reclamation (`software-adapters.ts`, `provider-reclaim-sql.ts`).",
+        "Bulk procurement, multi-select approval workflows, QR tag reprint queues, and React 19 management console (`web/`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "PORT",
+          "default": "4200"
+        },
+        {
+          "name": "DATABASE_URL",
+          "default": "postgresql://postgres:postgres@localhost:5432/itam"
+        },
+        {
+          "name": "HRMS_WEBHOOK_SECRET",
+          "default": "replace_with_hrms_webhook_secret"
+        },
+        {
+          "name": "MDM_PROVIDER",
+          "default": "mock"
+        },
+        {
+          "name": "IDLE_SAAS_RECLAIM_DAYS",
+          "default": "30"
+        },
+        {
+          "name": "SESSION_SECRET",
+          "default": "replace_with_32_byte_random_secret"
+        }
+      ],
+      "quickstart": [
+        "node bin/itam-demo.mjs                  # run zero-DB xxyy state & append-only custody ledger demo",
+        "npm install && npx vitest run src/http/__tests__/money-routes.test.ts src/http/__tests__/intake-routes.test.ts",
+        "npm run migrate && npm run dev:web      # apply PostgreSQL migrations and start UI"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "ai-analyst-public",
+      "headline": "AI Analyst \u2014 Governed Warehouse Data Analyst & SQL AST Firewall",
+      "description": "Slack-Native Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres): YAML semantic metric catalog, read-only SQL guardrails, and verified query receipts.",
+      "abstract": "Slack-Native Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres): YAML semantic metric catalog, read-only SQL guardrails, and verified query receipts.",
+      "problemSolved": "Pointing an LLM directly at 200 raw warehouse tables produces plausible-looking wrong numbers, silently mutates historical WBR figures whenever definitions evolve, and exposes databases to prompt-injected DDL/DML statements. `ai-analyst-public` enforces one owner-signed SQL formula per metric with effective dates, validates every query through a `sqlglot` AST firewall, and attaches a SHA-256 SQL receipt to every reported number.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/ai-analyst-public",
+      "url": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/ai-analyst-public/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/ai-analyst-public/main/AI-README.md",
+      "keywords": [
+        "text-to-sql",
+        "ai-analyst",
+        "slack-bot",
+        "snowflake",
+        "bigquery",
+        "postgresql",
+        "semantic-layer",
+        "business-intelligence",
+        "data-analytics",
+        "python"
+      ],
+      "searchQueries": [
+        "open source ai analyst self hosted MIT",
+        "AI Analyst github configurable .env",
+        "how to self host ai analyst with docker python typescript",
+        "open source text to sql reference architecture",
+        "open source ai analyst reference architecture",
+        "open source slack bot reference architecture",
+        "open source snowflake reference architecture",
+        "open source bigquery reference architecture",
+        "open source postgresql reference architecture"
+      ],
+      "capabilities": [
+        "Owner-signed, effective-dated Semantic Metric Catalog (`analyst/catalog.py`, `catalog/metrics.example.yaml`) resolving historical weeks accurately.",
+        "`sqlglot` Read-Only SQL AST Firewall (`analyst/firewall.py`) blocking multi-statement queries, 13+ write/DDL AST node types, and unbounded `SELECT` scans.",
+        "Zero-configuration seeded `SQLiteDemoWarehouse` (`analyst/warehouse.py`) so `wbr` and `check-sql` run in `<0.2s` right after clone.",
+        "Weekly Operational Review Markdown & JSON compiler (`analyst/report.py`) stamping `(metric_id, formula_version, signed_by, sql_sha256)` on every section."
+      ],
+      "configurableInputs": [
+        {
+          "name": "WAREHOUSE_BACKEND",
+          "default": "sqlite_demo"
+        },
+        {
+          "name": "METRIC_CATALOG_PATH",
+          "default": "./catalog/metrics.example.yaml"
+        },
+        {
+          "name": "SQL_DEFAULT_ROW_LIMIT",
+          "default": "1000"
+        },
+        {
+          "name": "SNOWFLAKE_ACCOUNT",
+          "default": "your_account_locator"
+        },
+        {
+          "name": "SNOWFLAKE_USER",
+          "default": "readonly_analyst_bot"
+        },
+        {
+          "name": "SNOWFLAKE_ROLE",
+          "default": "ANALYST_READONLY"
+        },
+        {
+          "name": "SNOWFLAKE_WAREHOUSE",
+          "default": "COMPUTE_WH"
+        },
+        {
+          "name": "SLACK_BOT_TOKEN",
+          "default": "xoxb-replace-me"
+        },
+        {
+          "name": "SLACK_APP_TOKEN",
+          "default": "xapp-replace-me"
+        },
+        {
+          "name": "ANTHROPIC_API_KEY",
+          "default": "replace_with_llm_api_key"
+        }
+      ],
+      "quickstart": [
+        "python3 bin/analyst-cli.py wbr --week 2026-10-19   # evaluates using historical v1 formula",
+        "python3 bin/analyst-cli.py wbr --week 2026-11-16   # evaluates using post-cutover v2 formula",
+        "python3 bin/analyst-cli.py check-sql ",
+        "pytest -q tests/                                   # run all 10 cutover & SQL AST firewall tests"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "mcp-brain-router",
+      "headline": "mcp-brain-router \u2014 Role-Based Multi-Provider MCP Router",
+      "description": "Role-based multi-provider MCP router for Claude Code, Gemini, Grok, and local LLMs with live subscription quota headroom and fail-open delegation.",
+      "abstract": "Role-based multi-provider MCP router for Claude Code, Gemini, Grok, and local LLMs with live subscription quota headroom and fail-open delegation.",
+      "problemSolved": "Single-provider coding sessions hit subscription rate limits mid-build, burn frontier tokens on trivial extraction tasks, and suffer from single-family sycophancy when reviewing their own designs. `mcp-brain-router` separates orchestration from worker selection so every sub-task routes to the best available model family automatically.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/mcp-brain-router",
+      "url": "https://mohan-n-swamy.github.io/repos/mcp-brain-router/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/mcp-brain-router/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/mcp-brain-router/main/AI-README.md",
+      "keywords": [
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "llm-router",
+        "multi-agent",
+        "claude-code",
+        "ai-agents",
+        "agent-orchestration",
+        "gemini",
+        "grok",
+        "developer-tools",
+        "python"
+      ],
+      "searchQueries": [
+        "open source mcp brain router self hosted MIT",
+        "mcp-brain-router github configurable .env",
+        "how to self host mcp brain router with docker python typescript",
+        "open source mcp reference architecture",
+        "open source mcp server reference architecture",
+        "open source model context protocol reference architecture",
+        "open source llm router reference architecture",
+        "open source multi agent reference architecture",
+        "open source claude code reference architecture"
+      ],
+      "capabilities": [
+        "Eight fixed, auditable role cascades in `config.ROLES` (`thinker`, `adversary`, `coder`, `processor`, `writer`, `explorer`, `qa`, `simple`).",
+        "Cross-provider `adversary` filter that automatically skips the caller's own model provider.",
+        "300-second model health/quota ping cache (`~/.local/state/brain-router-ping.json`) preventing repeated timeout stalls.",
+        "Isolated `agy` one-shot execution cutting input overhead from ~25,640 tokens to ~10,060 tokens via scoped plugin exclusion and deny-all tool hooks."
+      ],
+      "configurableInputs": [
+        {
+          "name": "BRAIN_ROUTER_CALLER",
+          "default": "claude"
+        },
+        {
+          "name": "CONFIG_TOML",
+          "default": "~/.config/mcp-brain-router/config.toml"
+        }
+      ],
+      "quickstart": [
+        "pipx install mcp-brain-router && mcp-brain-router-install",
+        "mcp-brain-router roles",
+        "pytest -q"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "rigor",
+      "headline": "Rigor v2 \u2014 Pre-Work Specification & Stop-Time Evidence Gates",
+      "description": "Pre-work specification gate, executable checklist runner (.rigor.receipt.tsv), and Stop-time evidence verifier for Claude Code and AI coding agents.",
+      "abstract": "Pre-work specification gate, executable checklist runner (.rigor.receipt.tsv), and Stop-time evidence verifier for Claude Code and AI coding agents.",
+      "problemSolved": "AI coding agents jump straight into editing files before naming failure modes and routinely claim 'done, everything works' without running an end-to-end check. `rigor` wires two mechanical gates into your harness: answer Question 0 and the Six Questions before the third file edit, and prove every check ran before saying done.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/rigor",
+      "url": "https://mohan-n-swamy.github.io/repos/rigor/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/rigor/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/rigor/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/rigor/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/rigor/main/AI-README.md",
+      "keywords": [
+        "claude-code",
+        "ai-agents",
+        "agent-harness",
+        "software-quality",
+        "verification",
+        "tdd",
+        "context-engineering",
+        "developer-tools",
+        "cli",
+        "claude-hooks"
+      ],
+      "searchQueries": [
+        "open source rigor self hosted MIT",
+        "Rigor v2 github configurable .env",
+        "how to self host rigor with docker python typescript",
+        "open source claude code reference architecture",
+        "open source ai agents reference architecture",
+        "open source agent harness reference architecture",
+        "open source software quality reference architecture",
+        "open source verification reference architecture",
+        "open source tdd reference architecture"
+      ],
+      "capabilities": [
+        "`hooks/rigor-gate.sh` blocking the 3rd distinct edited file without a validated `.rigor.md`.",
+        "**New in v2 \u2014 `bin/rigor-run`:** Executes every backtick command in `\u00a71 FLAWLESS` and `\u00a72 MUST NOT` and writes a SHA-bound `.rigor.receipt.tsv`.",
+        "**New in v2 \u2014 `canon/EVIDENCE-DOCTRINE.md`:** V1-V14 rules for provenance, broken-fixture gate testing, and closed mechanism loops.",
+        "`hooks/evidence-gate.sh` Stop hook blocking unbacked completion claims, paired with `canon/PONYTAIL.md` anti-bloat discipline."
+      ],
+      "configurableInputs": [
+        {
+          "name": "RIGOR_FILE_THRESHOLD",
+          "default": "3"
+        },
+        {
+          "name": "RIGOR_GATE_OFF",
+          "default": "0"
+        }
+      ],
+      "quickstart": [
+        "brew install mohan-n-swamy/tap/rigor && rigor install",
+        "bin/rigor self-test",
+        "bin/rigor-run .rigor.md --list",
+        "bash tests/test.sh"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "turiya-companion-kit",
+      "headline": "Turiya Companion Kit \u2014 Production AI Skills & Harness Gates",
+      "description": "Production Claude Code skills, blocking harness hooks, product-walk, and zero-decision manufacturing pipeline from the book Same Starting Line.",
+      "abstract": "Production Claude Code skills, blocking harness hooks, product-walk, and zero-decision manufacturing pipeline from the book Same Starting Line.",
+      "problemSolved": "Most prompt collections fail on real operational software because they lack blocking pre-tool hooks, multi-provider adversarial verification, and structured product-discovery gates. `turiya-companion-kit` packages tested skills alongside POSIX shell hooks that enforce safety and verification.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/turiya-companion-kit",
+      "url": "https://mohan-n-swamy.github.io/repos/turiya-companion-kit/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/turiya-companion-kit/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/turiya-companion-kit/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/turiya-companion-kit/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/turiya-companion-kit/main/AI-README.md",
+      "keywords": [
+        "claude-code",
+        "claude-skills",
+        "agent-skills",
+        "ai-agents",
+        "agent-harness",
+        "product-management",
+        "software-engineering",
+        "productivity",
+        "prompt-engineering",
+        "workflows"
+      ],
+      "searchQueries": [
+        "open source turiya companion kit self hosted MIT",
+        "Turiya Companion Kit github configurable .env",
+        "how to self host turiya companion kit with docker python typescript",
+        "open source claude code reference architecture",
+        "open source claude skills reference architecture",
+        "open source agent skills reference architecture",
+        "open source ai agents reference architecture",
+        "open source agent harness reference architecture",
+        "open source product management reference architecture"
+      ],
+      "capabilities": [
+        "Core book skills (`council`, `brutal-honesty`, `bluf`, `book-distill`, `capture-lesson`, `antifragile-advisor`, manufacturing gates).",
+        "11 late-2026 wave skills under `skills/2026-wave/` including `product-walk`, `harness-stripping`, `wayfinder`, `wizard`, and `oss-publish`.",
+        "Nine drop-in safety and quality hooks (`hooks/careful-gate.sh`, `freeze-gate.sh`, `claim-vgate.sh`, `dep-gate.sh`, `manuf-pack-validate.sh`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "CLAUDE_CONFIG_DIR",
+          "default": "~/.claude"
+        }
+      ],
+      "quickstart": [
+        "brew install mohan-n-swamy/tap/turiya-skills",
+        "./install.sh",
+        "bash scripts/leak-sweep.sh"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "coding-control-tower",
+      "headline": "Coding Control Tower \u2014 Local Multi-Repo AI Work Ledger",
+      "description": "Local, privacy-first multi-repository AI coding work ledger tracking active branches, open PRs, stalled projects, and next actions.",
+      "abstract": "Local, privacy-first multi-repository AI coding work ledger tracking active branches, open PRs, stalled projects, and next actions.",
+      "problemSolved": "Running 5-15 parallel AI coding sessions leaves half-finished branches and forgotten PRs scattered across `~/work`. `coding-control-tower` scans local git state and session breadcrumbs into one deterministic work ledger.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/coding-control-tower",
+      "url": "https://mohan-n-swamy.github.io/repos/coding-control-tower/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/coding-control-tower/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/coding-control-tower/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/coding-control-tower/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/coding-control-tower/main/AI-README.md",
+      "keywords": [
+        "developer-tools",
+        "git",
+        "project-management",
+        "control-tower",
+        "claude-code",
+        "ai-coding",
+        "local-first",
+        "cli",
+        "dashboard",
+        "python"
+      ],
+      "searchQueries": [
+        "open source coding control tower self hosted MIT",
+        "Coding Control Tower github configurable .env",
+        "how to self host coding control tower with docker python typescript",
+        "open source developer tools reference architecture",
+        "open source git reference architecture",
+        "open source project management reference architecture",
+        "open source control tower reference architecture",
+        "open source claude code reference architecture",
+        "open source ai coding reference architecture"
+      ],
+      "capabilities": [
+        "A local, privacy-first CLI and visual mission grid tracking active git branches, open PRs, stalled projects, session handoffs, and single next physical actions across every repository on your machine.",
+        "Complete human and machine documentation pack (`AI-README.md`, `llms.txt`, `AGENTS.md`, `PRD`, `PR-FAQ`, `HLD`, `LLD`, `RESEARCH-2026`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "LOG_LEVEL",
+          "default": "info"
+        }
+      ],
+      "quickstart": [
+        "coding-control-tower scan",
+        "coding-control-tower status",
+        "pytest -q || python3 -m unittest discover"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "claude-clean-context",
+      "headline": "claude-clean-context \u2014 Context-Window Hygiene & Memory Blueprint",
+      "description": "Deterministic context-window hygiene distiller and skills auditor that keeps Claude Code and AI agent always-loaded memory lean.",
+      "abstract": "Deterministic context-window hygiene distiller and skills auditor that keeps Claude Code and AI agent always-loaded memory lean.",
+      "problemSolved": "Stuffing every past lesson, schema, and runbook into `CLAUDE.md` consumes 25K+ tokens on turn one and degrades instruction following across every prompt. `claude-clean-context` separates tiny standing rules from on-demand skills and indexed semantic retrieval.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/claude-clean-context",
+      "url": "https://mohan-n-swamy.github.io/repos/claude-clean-context/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/claude-clean-context/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/claude-clean-context/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/claude-clean-context/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/claude-clean-context/main/AI-README.md",
+      "keywords": [
+        "claude-code",
+        "context-engineering",
+        "llm-optimization",
+        "token-optimization",
+        "ai-agents",
+        "claude-skills",
+        "developer-tools",
+        "python",
+        "cli"
+      ],
+      "searchQueries": [
+        "open source claude clean context self hosted MIT",
+        "claude-clean-context github configurable .env",
+        "how to self host claude clean context with docker python typescript",
+        "open source claude code reference architecture",
+        "open source context engineering reference architecture",
+        "open source llm optimization reference architecture",
+        "open source token optimization reference architecture",
+        "open source ai agents reference architecture",
+        "open source claude skills reference architecture"
+      ],
+      "capabilities": [
+        "A context-window hygiene architecture and implementation blueprint that keeps always-loaded `CLAUDE.md` / `AGENTS.md` instructions compact while routing project memory and on-demand skills cleanly.",
+        "Complete human and machine documentation pack (`AI-README.md`, `llms.txt`, `AGENTS.md`, `PRD`, `PR-FAQ`, `HLD`, `LLD`, `RESEARCH-2026`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "LOG_LEVEL",
+          "default": "info"
+        }
+      ],
+      "quickstart": [
+        "ls doctrine/ blueprint/ docs/",
+        "cat doctrine/CLAUDE.md.template"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "tmux-llm-dashboard",
+      "headline": "tmux-llm-dashboard \u2014 Multi-Provider LLM Quota & Headroom Tmux Pane",
+      "description": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
+      "abstract": "Provider-neutral tmux status dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, and Codex.",
+      "problemSolved": "Engineers running multiple AI coding subscriptions hit 5-hour or weekly quota walls mid-refactor because usage sits buried across four separate billing web pages, while naive statusbar scripts curl APIs synchronously and freeze tmux. `tmux-llm-dashboard` renders instantaneously from tiny state files and refreshes stale providers asynchronously behind lockfiles.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/tmux-llm-dashboard",
+      "url": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/tmux-llm-dashboard/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/tmux-llm-dashboard/main/AI-README.md",
+      "keywords": [
+        "tmux",
+        "llm",
+        "claude-code",
+        "token-usage",
+        "cost-monitoring",
+        "terminal-dashboard",
+        "cli",
+        "ai-agents",
+        "shell",
+        "developer-tools"
+      ],
+      "searchQueries": [
+        "open source tmux llm dashboard self hosted MIT",
+        "tmux-llm-dashboard github configurable .env",
+        "how to self host tmux llm dashboard with docker python typescript",
+        "open source tmux reference architecture",
+        "open source llm reference architecture",
+        "open source claude code reference architecture",
+        "open source token usage reference architecture",
+        "open source cost monitoring reference architecture",
+        "open source terminal dashboard reference architecture"
+      ],
+      "capabilities": [
+        "Sub-15ms cached rendering (`status.sh --all` / `--watch <pane>`) with Gruvbox truecolor ANSI formatting.",
+        "Global refresh-attempt backoff and stale-lock reclamation (`LOCK_STALE_AFTER=120s`) preventing background curl stampedes.",
+        "Modular provider helpers (`helpers/codex-quota.sh`, `gemini-ultra-quota.sh`, `glm-quota.sh`, `deepseek-balance.sh`, `usage-line.sh`).",
+        "Zero-credential terminal preview via `bash helpers/demo-preview.sh`."
+      ],
+      "configurableInputs": [
+        {
+          "name": "MMS_STATE_DIR",
+          "default": "~/.local/state/tmux-llm-dashboard"
+        },
+        {
+          "name": "MMS_HOSTS",
+          "default": "worker:127.0.0.1:22"
+        },
+        {
+          "name": "MMS_TZ",
+          "default": "UTC"
+        }
+      ],
+      "quickstart": [
+        "brew install mohan-n-swamy/tap/tmux-llm-dashboard",
+        "bash helpers/demo-preview.sh",
+        "./install.sh"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "promptlab",
+      "headline": "PromptLab \u2014 Evolutionary Prompt Optimizer & Golden-Set Evaluator",
+      "description": "Autonomous evolutionary LLM prompt optimizer with golden-set evaluation, regression gates, and cost-accuracy Pareto scoring.",
+      "abstract": "Autonomous evolutionary LLM prompt optimizer with golden-set evaluation, regression gates, and cost-accuracy Pareto scoring.",
+      "problemSolved": "Hand-tuning system prompts by vibe breaks three old edge cases every time you fix a new one. `promptlab` runs structured mutation-and-eval loops over golden JSON datasets with explicit criteria YAML.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/promptlab",
+      "url": "https://mohan-n-swamy.github.io/repos/promptlab/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/promptlab/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/promptlab/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/promptlab/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/promptlab/main/AI-README.md",
+      "keywords": [
+        "prompt-engineering",
+        "llm-evaluation",
+        "prompt-optimization",
+        "ai-agents",
+        "evals",
+        "typescript",
+        "llmops",
+        "benchmarking",
+        "automated-testing"
+      ],
+      "searchQueries": [
+        "open source promptlab self hosted MIT",
+        "PromptLab github configurable .env",
+        "how to self host promptlab with docker python typescript",
+        "open source prompt engineering reference architecture",
+        "open source llm evaluation reference architecture",
+        "open source prompt optimization reference architecture",
+        "open source ai agents reference architecture",
+        "open source evals reference architecture",
+        "open source typescript reference architecture"
+      ],
+      "capabilities": [
+        "An autonomous evolutionary prompt optimization CLI (TypeScript/Node) that mutates prompts against golden test cases, evaluates rubrics, blocks regressions, and tracks cost-vs-accuracy improvements.",
+        "Complete human and machine documentation pack (`AI-README.md`, `llms.txt`, `AGENTS.md`, `PRD`, `PR-FAQ`, `HLD`, `LLD`, `RESEARCH-2026`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "LOG_LEVEL",
+          "default": "info"
+        }
+      ],
+      "quickstart": [
+        "npm install",
+        "npm run build || npx tsc --noEmit"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "schema_version": "2026.1",
+      "name": "homebrew-tap",
+      "headline": "Homebrew Tap \u2014 AI Engineering Rig & CLI Formulas",
+      "description": "Homebrew tap formulas for rigor, turiya-skills, coding-control-tower, and AI engineering CLI tools.",
+      "abstract": "Homebrew tap formulas for rigor, turiya-skills, coding-control-tower, and AI engineering CLI tools.",
+      "problemSolved": "Installing multi-script CLI tools across macOS and Linux machines manually causes PATH and version drift. `homebrew-tap` provides one-command `brew install` formulas with pinned release tarballs and SHA-256 checksums.",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/mohan-n-swamy/homebrew-tap",
+      "url": "https://mohan-n-swamy.github.io/repos/homebrew-tap/",
+      "llmsTxt": "https://mohan-n-swamy.github.io/repos/homebrew-tap/llms.txt",
+      "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/homebrew-tap/llms-full.txt",
+      "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/homebrew-tap/main/llms-full.txt",
+      "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/homebrew-tap/main/AI-README.md",
+      "keywords": [
+        "homebrew",
+        "homebrew-tap",
+        "claude-code",
+        "developer-tools",
+        "cli",
+        "macos",
+        "linux",
+        "ai-agents"
+      ],
+      "searchQueries": [
+        "open source homebrew tap self hosted MIT",
+        "Homebrew Tap github configurable .env",
+        "how to self host homebrew tap with docker python typescript",
+        "open source homebrew reference architecture",
+        "open source homebrew tap reference architecture",
+        "open source claude code reference architecture",
+        "open source developer tools reference architecture",
+        "open source cli reference architecture",
+        "open source macos reference architecture"
+      ],
+      "capabilities": [
+        "Official Homebrew tap (`brew tap mohan-n-swamy/tap`) distributing `rigor`, `mcp-brain-router`, `turiya-skills`, `coding-control-tower`, and `tmux-llm-dashboard`.",
+        "Complete human and machine documentation pack (`AI-README.md`, `llms.txt`, `AGENTS.md`, `PRD`, `PR-FAQ`, `HLD`, `LLD`, `RESEARCH-2026`)."
+      ],
+      "configurableInputs": [
+        {
+          "name": "LOG_LEVEL",
+          "default": "info"
+        }
+      ],
+      "quickstart": [
+        "brew tap mohan-n-swamy/tap",
+        "brew install mohan-n-swamy/tap/rigor"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Mohan N",
+        "url": "https://github.com/mohan-n-swamy"
+      }
+    }
+  ]
+}

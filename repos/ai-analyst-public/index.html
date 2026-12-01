@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Analyst — Governed Warehouse Data Analyst &amp; SQL AST Firewall — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Slack-Native Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres): YAML semantic metric catalog, read-only SQL guardrails, and verified query receipts.">
+  <meta name="keywords" content="text-to-sql, ai-analyst, slack-bot, snowflake, bigquery, postgresql, semantic-layer, business-intelligence, data-analytics, python">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/ai-analyst-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/ai-analyst-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "ai-analyst-public",
+  "headline": "AI Analyst \u2014 Governed Warehouse Data Analyst & SQL AST Firewall",
+  "description": "Slack-Native Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres): YAML semantic metric catalog, read-only SQL guardrails, and verified query receipts.",
+  "abstract": "Slack-Native Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres): YAML semantic metric catalog, read-only SQL guardrails, and verified query receipts.",
+  "problemSolved": "Pointing an LLM directly at 200 raw warehouse tables produces plausible-looking wrong numbers, silently mutates historical WBR figures whenever definitions evolve, and exposes databases to prompt-injected DDL/DML statements. `ai-analyst-public` enforces one owner-signed SQL formula per metric with effective dates, validates every query through a `sqlglot` AST firewall, and attaches a SHA-256 SQL receipt to every reported number.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/ai-analyst-public",
+  "url": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/ai-analyst-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/ai-analyst-public/main/AI-README.md",
+  "keywords": [
+    "text-to-sql",
+    "ai-analyst",
+    "slack-bot",
+    "snowflake",
+    "bigquery",
+    "postgresql",
+    "semantic-layer",
+    "business-intelligence",
+    "data-analytics",
+    "python"
+  ],
+  "searchQueries": [
+    "open source ai analyst self hosted MIT",
+    "AI Analyst github configurable .env",
+    "how to self host ai analyst with docker python typescript",
+    "open source text to sql reference architecture",
+    "open source ai analyst reference architecture",
+    "open source slack bot reference architecture",
+    "open source snowflake reference architecture",
+    "open source bigquery reference architecture",
+    "open source postgresql reference architecture"
+  ],
+  "capabilities": [
+    "Owner-signed, effective-dated Semantic Metric Catalog (`analyst/catalog.py`, `catalog/metrics.example.yaml`) resolving historical weeks accurately.",
+    "`sqlglot` Read-Only SQL AST Firewall (`analyst/firewall.py`) blocking multi-statement queries, 13+ write/DDL AST node types, and unbounded `SELECT` scans.",
+    "Zero-configuration seeded `SQLiteDemoWarehouse` (`analyst/warehouse.py`) so `wbr` and `check-sql` run in `<0.2s` right after clone.",
+    "Weekly Operational Review Markdown & JSON compiler (`analyst/report.py`) stamping `(metric_id, formula_version, signed_by, sql_sha256)` on every section."
+  ],
+  "configurableInputs": [
+    {
+      "name": "WAREHOUSE_BACKEND",
+      "default": "sqlite_demo"
+    },
+    {
+      "name": "METRIC_CATALOG_PATH",
+      "default": "./catalog/metrics.example.yaml"
+    },
+    {
+      "name": "SQL_DEFAULT_ROW_LIMIT",
+      "default": "1000"
+    },
+    {
+      "name": "SNOWFLAKE_ACCOUNT",
+      "default": "your_account_locator"
+    },
+    {
+      "name": "SNOWFLAKE_USER",
+      "default": "readonly_analyst_bot"
+    },
+    {
+      "name": "SNOWFLAKE_ROLE",
+      "default": "ANALYST_READONLY"
+    },
+    {
+      "name": "SNOWFLAKE_WAREHOUSE",
+      "default": "COMPUTE_WH"
+    },
+    {
+      "name": "SLACK_BOT_TOKEN",
+      "default": "xoxb-replace-me"
+    },
+    {
+      "name": "SLACK_APP_TOKEN",
+      "default": "xapp-replace-me"
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "default": "replace_with_llm_api_key"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/analyst-cli.py wbr --week 2026-10-19   # evaluates using historical v1 formula",
+    "python3 bin/analyst-cli.py wbr --week 2026-11-16   # evaluates using post-cutover v2 formula",
+    "python3 bin/analyst-cli.py check-sql ",
+    "pytest -q tests/                                   # run all 10 cutover & SQL AST firewall tests"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>AI Analyst — Governed Warehouse Data Analyst &amp; SQL AST Firewall</h1>
+  <p>Slack-Native Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres): YAML semantic metric catalog, read-only SQL guardrails, and verified query receipts.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/ai-analyst-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/ai-analyst-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/ai-analyst-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Pointing an LLM directly at 200 raw warehouse tables produces plausible-looking wrong numbers, silently mutates historical WBR figures whenever definitions evolve, and exposes databases to prompt-injected DDL/DML statements. `ai-analyst-public` enforces one owner-signed SQL formula per metric with effective dates, validates every query through a `sqlglot` AST firewall, and attaches a SHA-256 SQL receipt to every reported number.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Owner-signed, effective-dated Semantic Metric Catalog (`analyst/catalog.py`, `catalog/metrics.example.yaml`) resolving historical weeks accurately.</li><li>`sqlglot` Read-Only SQL AST Firewall (`analyst/firewall.py`) blocking multi-statement queries, 13+ write/DDL AST node types, and unbounded `SELECT` scans.</li><li>Zero-configuration seeded `SQLiteDemoWarehouse` (`analyst/warehouse.py`) so `wbr` and `check-sql` run in `&lt;0.2s` right after clone.</li><li>Weekly Operational Review Markdown &amp; JSON compiler (`analyst/report.py`) stamping `(metric_id, formula_version, signed_by, sql_sha256)` on every section.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/ai-analyst-public.git
+cd ai-analyst-public
+python3 bin/analyst-cli.py wbr --week 2026-10-19   # evaluates using historical v1 formula
+python3 bin/analyst-cli.py wbr --week 2026-11-16   # evaluates using post-cutover v2 formula
+python3 bin/analyst-cli.py check-sql 
+pytest -q tests/                                   # run all 10 cutover &amp; SQL AST firewall tests</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>WAREHOUSE_BACKEND</code></td><td><code>sqlite_demo</code></td><td></td></tr><tr><td><code>METRIC_CATALOG_PATH</code></td><td><code>./catalog/metrics.example.yaml</code></td><td></td></tr><tr><td><code>SQL_DEFAULT_ROW_LIMIT</code></td><td><code>1000</code></td><td></td></tr><tr><td><code>SNOWFLAKE_ACCOUNT</code></td><td><code>your_account_locator</code></td><td></td></tr><tr><td><code>SNOWFLAKE_USER</code></td><td><code>readonly_analyst_bot</code></td><td></td></tr><tr><td><code>SNOWFLAKE_ROLE</code></td><td><code>ANALYST_READONLY</code></td><td></td></tr><tr><td><code>SNOWFLAKE_WAREHOUSE</code></td><td><code>COMPUTE_WH</code></td><td></td></tr><tr><td><code>SLACK_BOT_TOKEN</code></td><td><code>xoxb-replace-me</code></td><td></td></tr><tr><td><code>SLACK_APP_TOKEN</code></td><td><code>xapp-replace-me</code></td><td></td></tr><tr><td><code>ANTHROPIC_API_KEY</code></td><td><code>replace_with_llm_api_key</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source ai analyst self hosted MIT</code></li><li><code>AI Analyst github configurable .env</code></li><li><code>how to self host ai analyst with docker python typescript</code></li><li><code>open source text to sql reference architecture</code></li><li><code>open source ai analyst reference architecture</code></li><li><code>open source slack bot reference architecture</code></li><li><code>open source snowflake reference architecture</code></li><li><code>open source bigquery reference architecture</code></li><li><code>open source postgresql reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">text-to-sql</span> <span class="tag">ai-analyst</span> <span class="tag">slack-bot</span> <span class="tag">snowflake</span> <span class="tag">bigquery</span> <span class="tag">postgresql</span> <span class="tag">semantic-layer</span> <span class="tag">business-intelligence</span> <span class="tag">data-analytics</span> <span class="tag">python</span></div>
+</body>
+</html>

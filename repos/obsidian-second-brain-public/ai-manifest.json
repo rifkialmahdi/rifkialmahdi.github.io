@@ -1,0 +1,75 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "obsidian-second-brain-public",
+  "headline": "Obsidian Second Brain \u2014 Two-Vault AI Knowledge System",
+  "description": "Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.",
+  "abstract": "Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, vault linter, and bot outbox.",
+  "problemSolved": "Single-vault PKM setups collapse once AI coding agents and background bots join the workflow: daily code logs drown evergreen notes, agents grep blindly across thousands of files, folder renames silently break Dataview dashboards, and unattended bots cause sync conflicts. Splitting active engineering from evergreen memory \u2014 backed by deterministic YAML registries, a 4-rung discovery cascade, and an append-only bot outbox \u2014 keeps both vaults fast, clean, and conflict-free.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/obsidian-second-brain-public",
+  "url": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/obsidian-second-brain-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/obsidian-second-brain-public/main/AI-README.md",
+  "keywords": [
+    "obsidian",
+    "second-brain",
+    "pkm",
+    "personal-knowledge-management",
+    "para-method",
+    "markdown",
+    "local-first",
+    "ai-agents",
+    "knowledge-graph",
+    "claude-code"
+  ],
+  "searchQueries": [
+    "open source obsidian second brain self hosted MIT",
+    "Obsidian Second Brain github configurable .env",
+    "how to self host obsidian second brain with docker python typescript",
+    "open source obsidian reference architecture",
+    "open source second brain reference architecture",
+    "open source pkm reference architecture",
+    "open source personal knowledge management reference architecture",
+    "open source para method reference architecture",
+    "open source markdown reference architecture"
+  ],
+  "capabilities": [
+    "Ready-to-open dual Obsidian vaults (`vaults/engineering-hub/` and `vaults/knowledge-garden/`) with sample notes, `VAULT-RULES.md`, and `SEARCH.md`.",
+    "Golden-ratio warm dark-mode CSS snippets (`golden-ratio-theme.css`, `typed-pages.css`, `footnotes-subtle.css`) ready to toggle in Obsidian Appearance settings.",
+    "Native Obsidian `.base` view (`-1.atlas/active-projects.base`) alongside Dataview MOC indices.",
+    "Report-only `bin/vault-linter.py` checking dead Dataview queries, folder depth ceilings, unbalanced markers, and PII phone/WhatsApp leaks.",
+    "Collision-free `bin/bot-outbox-collect.py` enforcing single-writer safety for background agents."
+  ],
+  "configurableInputs": [
+    {
+      "name": "GARDEN_VAULT_PATH",
+      "default": "./vaults/knowledge-garden"
+    },
+    {
+      "name": "ENGINEERING_VAULT_PATH",
+      "default": "./vaults/engineering-hub"
+    },
+    {
+      "name": "BOT_OUTBOX_DIR",
+      "default": "./tmp-outbox"
+    },
+    {
+      "name": "MAX_HUMAN_FOLDER_DEPTH",
+      "default": "3"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/vault-linter.py vaults/knowledge-garden --strict",
+    "pytest -q tests/",
+    "# Open vaults/knowledge-garden and vaults/engineering-hub in Obsidian -> Settings -> Appearance -> CSS Snippets ON"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}

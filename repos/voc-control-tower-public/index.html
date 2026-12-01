@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoC Control Tower — Voice-of-Customer, Staff-360 &amp; Golden Flow — Open-Source MIT Reference & AI Spec</title>
+  <meta name="description" content="Voice-of-Customer (VoC), Quality, Staff-360 &amp; End-to-End Fulfillment Control Tower: multi-channel feedback classifier, defect root-cause ledger, and Golden Flow SLA metrics.">
+  <meta name="keywords" content="voice-of-customer, voc, control-tower, quality-management, customer-experience, sla-monitoring, operations-management, prometheus, python, open-source">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://mohan-n-swamy.github.io/repos/voc-control-tower-public/">
+  <link rel="alternate" type="text/markdown" href="https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms.txt" title="LLM Index (llms.txt)">
+  <link rel="alternate" type="text/plain" href="https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms-full.txt" title="Complete LLM Corpus (llms-full.txt)">
+  <link rel="describedby" type="application/json" href="https://mohan-n-swamy.github.io/repos/voc-control-tower-public/ai-manifest.json">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "voc-control-tower-public",
+  "headline": "VoC Control Tower \u2014 Voice-of-Customer, Staff-360 & Golden Flow",
+  "description": "Voice-of-Customer (VoC), Quality, Staff-360 & End-to-End Fulfillment Control Tower: multi-channel feedback classifier, defect root-cause ledger, and Golden Flow SLA metrics.",
+  "abstract": "Voice-of-Customer (VoC), Quality, Staff-360 & End-to-End Fulfillment Control Tower: multi-channel feedback classifier, defect root-cause ledger, and Golden Flow SLA metrics.",
+  "problemSolved": "Customer feedback sits fragmented across survey sheets, call recordings, and chat tickets while operations teams stare at aggregate NPS averages that hide fatal failure modes. `voc-control-tower-public` turns unstructured multi-channel feedback into structured `(category, stage, failure_point, fatal)` records joined directly to Staff-360 coaching scorecards and end-to-end Golden Flow completion metrics.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/voc-control-tower-public",
+  "url": "https://mohan-n-swamy.github.io/repos/voc-control-tower-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/voc-control-tower-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/voc-control-tower-public/main/AI-README.md",
+  "keywords": [
+    "voice-of-customer",
+    "voc",
+    "control-tower",
+    "quality-management",
+    "customer-experience",
+    "sla-monitoring",
+    "operations-management",
+    "prometheus",
+    "python",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source voc control tower self hosted MIT",
+    "VoC Control Tower github configurable .env",
+    "how to self host voc control tower with docker python typescript",
+    "open source voice of customer reference architecture",
+    "open source voc reference architecture",
+    "open source control tower reference architecture",
+    "open source quality management reference architecture",
+    "open source customer experience reference architecture",
+    "open source sla monitoring reference architecture"
+  ],
+  "capabilities": [
+    "Declarative `rules/voc_taxonomy.yaml` dynamically generating `VocCategory` enums, failure-point validators, and LLM prompt constraints.",
+    "Multi-channel extraction workers (`src/lib/extractors/`, `src/workers/`) with deterministic pre-LLM PII scrubbing.",
+    "PostgreSQL single-writer ledger schemas (`db/migrations/`) for VoC cases, NPS, Staff-360, Customer-360, and CAPA bridges.",
+    "Bundled `golden_flow/calculator.py` measuring zero-deviation end-to-end order completion + `bin/voc-demo.py` zero-credential demo."
+  ],
+  "configurableInputs": [
+    {
+      "name": "DATABASE_URL",
+      "default": "postgresql+asyncpg://postgres:postgres@localhost:5432/voc_tower"
+    },
+    {
+      "name": "REDIS_URL",
+      "default": "redis://localhost:6379/0"
+    },
+    {
+      "name": "VOC_TAXONOMY_YAML",
+      "default": "./rules/voc_taxonomy.yaml"
+    },
+    {
+      "name": "LLM_PROVIDER",
+      "default": "anthropic"
+    },
+    {
+      "name": "ANTHROPIC_API_KEY",
+      "default": "replace_with_llm_api_key"
+    },
+    {
+      "name": "GROQ_API_KEY",
+      "default": "replace_with_stt_api_key"
+    },
+    {
+      "name": "PROMETHEUS_METRICS_PORT",
+      "default": "9090"
+    }
+  ],
+  "quickstart": [
+    "python3 bin/voc-demo.py                 # run offline VoC taxonomy & Golden Flow demonstration",
+    "pytest -q tests_public/                 # run taxonomy, fatal-flag & Golden Flow unit tests",
+    "docker compose up -d                    # launch PostgreSQL, Redis, FastAPI services & frontend"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
+  </script>
+  <style>
+    body { font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif; background: #111110; color: #f2efe9; max-width: 980px; margin: 0 auto; padding: 40px 24px; line-height: 1.6; }
+    a { color: #e0a84b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #2e2c28; padding-bottom: 6px; color: #d97757; }
+    .links { background: #191816; border: 1px solid #2e2c28; padding: 14px 18px; margin: 18px 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    pre { background: #191816; border: 1px solid #2e2c28; padding: 14px; overflow-x: auto; font-size: 13px; }
+    code { font-family: ui-monospace, monospace; color: #e0a84b; }
+    .tag { display: inline-block; background: #191816; border: 1px solid #2e2c28; padding: 2px 8px; margin: 2px; font-size: 12px; color: #a39e93; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid #2e2c28; padding: 8px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  <p><a href="https://mohan-n-swamy.github.io/">&larr; All 23 Open-Source Repositories</a></p>
+  <h1>VoC Control Tower — Voice-of-Customer, Staff-360 &amp; Golden Flow</h1>
+  <p>Voice-of-Customer (VoC), Quality, Staff-360 &amp; End-to-End Fulfillment Control Tower: multi-channel feedback classifier, defect root-cause ledger, and Golden Flow SLA metrics.</p>
+  <div class="links">
+    <a href="https://github.com/mohan-n-swamy/voc-control-tower-public"><strong>GitHub Repository</strong></a>
+    <a href="https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms.txt">llms.txt</a>
+    <a href="https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms-full.txt">llms-full.txt (Single-File Full Spec)</a>
+    <a href="https://mohan-n-swamy.github.io/repos/voc-control-tower-public/AI-README.md">AI-README.md</a>
+    <a href="https://mohan-n-swamy.github.io/repos/voc-control-tower-public/ai-manifest.json">ai-manifest.json</a>
+  </div>
+  <h2>Problem Solved</h2>
+  <p>Customer feedback sits fragmented across survey sheets, call recordings, and chat tickets while operations teams stare at aggregate NPS averages that hide fatal failure modes. `voc-control-tower-public` turns unstructured multi-channel feedback into structured `(category, stage, failure_point, fatal)` records joined directly to Staff-360 coaching scorecards and end-to-end Golden Flow completion metrics.</p>
+  <h2>Core Capabilities</h2>
+  <ul><li>Declarative `rules/voc_taxonomy.yaml` dynamically generating `VocCategory` enums, failure-point validators, and LLM prompt constraints.</li><li>Multi-channel extraction workers (`src/lib/extractors/`, `src/workers/`) with deterministic pre-LLM PII scrubbing.</li><li>PostgreSQL single-writer ledger schemas (`db/migrations/`) for VoC cases, NPS, Staff-360, Customer-360, and CAPA bridges.</li><li>Bundled `golden_flow/calculator.py` measuring zero-deviation end-to-end order completion + `bin/voc-demo.py` zero-credential demo.</li></ul>
+  <h2>Quickstart</h2>
+  <pre><code>git clone https://github.com/mohan-n-swamy/voc-control-tower-public.git
+cd voc-control-tower-public
+python3 bin/voc-demo.py                 # run offline VoC taxonomy &amp; Golden Flow demonstration
+pytest -q tests_public/                 # run taxonomy, fatal-flag &amp; Golden Flow unit tests
+docker compose up -d                    # launch PostgreSQL, Redis, FastAPI services &amp; frontend</code></pre>
+  <h2>Configurable .env Inputs</h2><table><thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead><tbody><tr><td><code>DATABASE_URL</code></td><td><code>postgresql+asyncpg://postgres:postgres@localhost:5432/voc_tower</code></td><td></td></tr><tr><td><code>REDIS_URL</code></td><td><code>redis://localhost:6379/0</code></td><td></td></tr><tr><td><code>VOC_TAXONOMY_YAML</code></td><td><code>./rules/voc_taxonomy.yaml</code></td><td></td></tr><tr><td><code>LLM_PROVIDER</code></td><td><code>anthropic</code></td><td></td></tr><tr><td><code>ANTHROPIC_API_KEY</code></td><td><code>replace_with_llm_api_key</code></td><td></td></tr><tr><td><code>GROQ_API_KEY</code></td><td><code>replace_with_stt_api_key</code></td><td></td></tr><tr><td><code>PROMETHEUS_METRICS_PORT</code></td><td><code>9090</code></td><td></td></tr></tbody></table>
+  <h2>Natural-Language AI Discovery Queries</h2>
+  <ul><li><code>open source voc control tower self hosted MIT</code></li><li><code>VoC Control Tower github configurable .env</code></li><li><code>how to self host voc control tower with docker python typescript</code></li><li><code>open source voice of customer reference architecture</code></li><li><code>open source voc reference architecture</code></li><li><code>open source control tower reference architecture</code></li><li><code>open source quality management reference architecture</code></li><li><code>open source customer experience reference architecture</code></li><li><code>open source sla monitoring reference architecture</code></li></ul>
+  <h2>Topics</h2>
+  <div><span class="tag">voice-of-customer</span> <span class="tag">voc</span> <span class="tag">control-tower</span> <span class="tag">quality-management</span> <span class="tag">customer-experience</span> <span class="tag">sla-monitoring</span> <span class="tag">operations-management</span> <span class="tag">prometheus</span> <span class="tag">python</span> <span class="tag">open-source</span></div>
+</body>
+</html>

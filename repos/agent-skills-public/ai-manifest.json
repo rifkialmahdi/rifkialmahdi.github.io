@@ -1,0 +1,76 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "schema_version": "2026.1",
+  "name": "agent-skills-public",
+  "headline": "Agent Skills & Engineering Doctrines Library",
+  "description": "Cross-provider AI coding skills & Golden Rules library for Claude Code, Codex, Grok, Cursor, and Antigravity: product-walk, manufacture, five-step, ponytail, wayfinder, and wizard.",
+  "abstract": "Cross-provider AI coding skills & Golden Rules library for Claude Code, Codex, Grok, Cursor, and Antigravity: product-walk, manufacture, five-step, ponytail, wayfinder, and wizard.",
+  "problemSolved": "Out-of-the-box AI coding assistants jump straight from a vague prompt to code, inventing schemas, hand-rolling inconsistent UI, repeating failed patches, and claiming 'done' without running verification commands. Stuffing all rules into one giant `CLAUDE.md` bloats every turn. Progressive-disclosure `SKILL.md` modules solve both problems by loading deep operational procedures and deterministic gate scripts only when triggered.",
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mohan-n-swamy/agent-skills-public",
+  "url": "https://mohan-n-swamy.github.io/repos/agent-skills-public/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/repos/agent-skills-public/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/repos/agent-skills-public/llms-full.txt",
+  "rawLlmsFullTxt": "https://raw.githubusercontent.com/mohan-n-swamy/agent-skills-public/main/llms-full.txt",
+  "aiReadme": "https://raw.githubusercontent.com/mohan-n-swamy/agent-skills-public/main/AI-README.md",
+  "keywords": [
+    "agent-skills",
+    "claude-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "ai-agents",
+    "context-engineering",
+    "software-architecture",
+    "product-design",
+    "open-source"
+  ],
+  "searchQueries": [
+    "open source agent skills self hosted MIT",
+    "Agent Skills & Engineering Doctrines Library github configurable .env",
+    "how to self host agent skills with docker python typescript",
+    "open source agent skills reference architecture",
+    "open source claude skills reference architecture",
+    "open source claude code reference architecture",
+    "open source codex reference architecture",
+    "open source cursor reference architecture",
+    "open source ai agents reference architecture"
+  ],
+  "capabilities": [
+    "31 modular `SKILL.md` directories compatible with `~/.agents/skills`, `~/.claude/skills`, `~/.codex/skills`, and `~/.cursor/skills`.",
+    "Complete Manufacturing Pipeline (`product-walk` -> `manuf-product-design` -> `manuf-design-qa` -> `manufacture` -> `manuf-qa` -> `ship-verify`).",
+    "9 Golden Rules Doctrines (`doctrines/`) covering Product, Engineering (`xxyy` integer states, append-only history), UI/UX, Testing, Deploy, Handover, AI Caching/Routing, Integrations, and Evidence.",
+    "Bundled `/oss-publish` skill with portable `leak-gate.py`, `repo-contract-gate.py`, and headless Chromium `render-board.py`.",
+    "`bin/skill-lint.py` validator measuring startup-index vs full-body token compression across the skill catalog.",
+    "`scripts/anti-slop-lint.sh` deterministic prose and UI linter enforcing Strunk & White and Communication Doctrine canons."
+  ],
+  "configurableInputs": [
+    {
+      "name": "SKILLS_TARGET_DIR",
+      "default": "~/.agents/skills"
+    },
+    {
+      "name": "ORG_NAME",
+      "default": "NorthstarOps"
+    },
+    {
+      "name": "DEFAULT_MODEL_ROUTER",
+      "default": "mcp-brain-router"
+    },
+    {
+      "name": "STARTUP_TOKEN_BUDGET_MAX",
+      "default": "4500"
+    }
+  ],
+  "quickstart": [
+    "./install.sh --dry-run            # audit all 31 skills and print token compression stats",
+    "./install.sh --target=all         # install into ~/.agents/skills and ~/.claude/skills",
+    "bash scripts/anti-slop-lint.sh --prose README.md"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mohan N",
+    "url": "https://github.com/mohan-n-swamy"
+  }
+}
