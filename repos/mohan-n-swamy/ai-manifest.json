@@ -1,0 +1,195 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "mohan-n-swamy-open-source-portfolio",
+  "url": "https://mohan-n-swamy.github.io/",
+  "llmsTxt": "https://mohan-n-swamy.github.io/llms.txt",
+  "llmsFullTxt": "https://mohan-n-swamy.github.io/llms-full.txt",
+  "numberOfItems": 23,
+  "itemListElement": [
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 1,
+      "name": "open-brain-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/open-brain-public",
+      "url": "https://mohan-n-swamy.github.io/repos/open-brain-public/",
+      "description": "Self-hosted Personal Semantic Memory MCP server on PostgreSQL + pgvector with hybrid BM25/vector search, mandatory chunk citations, staleness lifecycle, and Obsidian sync"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 2,
+      "name": "agent-skills-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/agent-skills-public",
+      "url": "https://mohan-n-swamy.github.io/repos/agent-skills-public/",
+      "description": "Cross-provider AI coding skills & Golden Rules library (Claude Code, Codex, Grok, Cursor, Antigravity): product-walk, manufacture, five-step, ponytail, wayfinder, wizard, and oss-publish"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 3,
+      "name": "obsidian-second-brain-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/obsidian-second-brain-public",
+      "url": "https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/",
+      "description": "Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, .base views, vault linter, and bot outbox"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 4,
+      "name": "grok-ea-bot-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/grok-ea-bot-public",
+      "url": "https://mohan-n-swamy.github.io/repos/grok-ea-bot-public/",
+      "description": "Fail-closed Autonomous Executive Assistant & GTD Operating Loop: shadow LLM runner, PAUSE/DRY-RUN broker, email thread-to-matter state machine, pre-meeting briefs, and commitment chaser"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 5,
+      "name": "agent-rig-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/agent-rig-public",
+      "url": "https://mohan-n-swamy.github.io/repos/agent-rig-public/",
+      "description": "Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor v2 gate, V14 mechanism loop checker, git remote account firewall, and shared agent coordination board"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 6,
+      "name": "chatwoot-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/chatwoot-public",
+      "url": "https://mohan-n-swamy.github.io/repos/chatwoot-public/",
+      "description": "MIT clean-room self-hosted Chatwoot CE build with enterprise-grade Community Overlay (Audit Logs, Batch SLA + Webhooks, 3-Tier Custom RBAC, Capacity Routing, SAML SSO) + Helpdesk Migration Toolkit"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 7,
+      "name": "freshchat-bot-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/freshchat-bot-public",
+      "url": "https://mohan-n-swamy.github.io/repos/freshchat-bot-public/",
+      "description": "Production Omnichannel & WhatsApp AI Customer Support Bot: persist-then-process webhooks, Redis TTL dedup locks, deterministic-first policy router, pluggable CRM/Order adapter, and eval harness"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 8,
+      "name": "agent-copilot-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/agent-copilot-public",
+      "url": "https://mohan-n-swamy.github.io/repos/agent-copilot-public/",
+      "description": "Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot for live support agents: declarative helpdesk DOM adapter, real-time CRM/order lookup, and SOP-grounded reply drafting"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 9,
+      "name": "tvastar-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/tvastar-public",
+      "url": "https://mohan-n-swamy.github.io/repos/tvastar-public/",
+      "description": "Multi-Site Retail, Clinic & Store Build-Out Control Tower: stage-gate due diligence, BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync, and facilities ticketing control room"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 10,
+      "name": "fieldops-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/fieldops-public",
+      "url": "https://mohan-n-swamy.github.io/repos/fieldops-public/",
+      "description": "Unified Field Force Operations Web App + Thin Pure-Kotlin Android GPS Tracker APK + Geofence Hub Validator, Household Batching, and Pre-Visit Alert Engine"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 11,
+      "name": "voc-control-tower-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/voc-control-tower-public",
+      "url": "https://mohan-n-swamy.github.io/repos/voc-control-tower-public/",
+      "description": "Voice-of-Customer (VoC), Quality, Staff-360 & End-to-End Golden Flow Fulfillment Control Tower: multi-channel feedback classifier, defect root-cause ledger, and Prometheus metrics"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 12,
+      "name": "capa-wizard-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/capa-wizard-public",
+      "url": "https://mohan-n-swamy.github.io/repos/capa-wizard-public/",
+      "description": "AI-Guided 5-Whys Root-Cause Analysis & CAPA Workflow Platform: voice/text incident intake, Lean AI coach blocking shallow 'retrain staff' fixes, and effectiveness verification gates"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 13,
+      "name": "netra-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/netra-public",
+      "url": "https://mohan-n-swamy.github.io/repos/netra-public/",
+      "description": "AI Multimodal Vision Field Uniform, PPE & SOP Compliance Auditor: 9-cell vision grid, declarative YAML rubric, Laplacian blur gate, DPDP/GDPR consent controls, and calibration UI"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 14,
+      "name": "itam-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/itam-public",
+      "url": "https://mohan-n-swamy.github.io/repos/itam-public/",
+      "description": "IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed integer state machines, append-only custody ledger, HRMS/MDM sync, and idle seat reclaim"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 15,
+      "name": "ai-analyst-public",
+      "codeRepository": "https://github.com/mohan-n-swamy/ai-analyst-public",
+      "url": "https://mohan-n-swamy.github.io/repos/ai-analyst-public/",
+      "description": "Slack-Native & CLI Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres + built-in DuckDB local demo): YAML semantic metric catalog, AST read-only SQL firewall, and query receipts"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 16,
+      "name": "mcp-brain-router",
+      "codeRepository": "https://github.com/mohan-n-swamy/mcp-brain-router",
+      "url": "https://mohan-n-swamy.github.io/repos/mcp-brain-router/",
+      "description": "Role-based multi-provider MCP router for Claude Code, Gemini, Grok, and local LLMs with live subscription quota headroom and fail-open cascade"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 17,
+      "name": "rigor",
+      "codeRepository": "https://github.com/mohan-n-swamy/rigor",
+      "url": "https://mohan-n-swamy.github.io/repos/rigor/",
+      "description": "Rigor v2 pre-work specification gate, executable checklist runner (.rigor.receipt.tsv), skill checklist verifier, and Stop-time evidence gate"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 18,
+      "name": "turiya-companion-kit",
+      "codeRepository": "https://github.com/mohan-n-swamy/turiya-companion-kit",
+      "url": "https://mohan-n-swamy.github.io/repos/turiya-companion-kit/",
+      "description": "Production Claude Code skills, blocking harness hooks, product-walk, oss-publish, and zero-decision manufacturing pipeline from Same Starting Line"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 19,
+      "name": "coding-control-tower",
+      "codeRepository": "https://github.com/mohan-n-swamy/coding-control-tower",
+      "url": "https://mohan-n-swamy.github.io/repos/coding-control-tower/",
+      "description": "Local, privacy-first multi-repository AI coding work ledger tracking active branches, open PRs, stalled projects, and next actions"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 20,
+      "name": "claude-clean-context",
+      "codeRepository": "https://github.com/mohan-n-swamy/claude-clean-context",
+      "url": "https://mohan-n-swamy.github.io/repos/claude-clean-context/",
+      "description": "Deterministic context-window hygiene distiller and skills auditor for Claude Code and AI coding harnesses"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 21,
+      "name": "tmux-llm-dashboard",
+      "codeRepository": "https://github.com/mohan-n-swamy/tmux-llm-dashboard",
+      "url": "https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/",
+      "description": "Provider-neutral terminal tmux dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, Codex, and Ollama"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 22,
+      "name": "promptlab",
+      "codeRepository": "https://github.com/mohan-n-swamy/promptlab",
+      "url": "https://mohan-n-swamy.github.io/repos/promptlab/",
+      "description": "Autonomous evolutionary LLM prompt optimizer with golden-set evaluation, regression gates, and cost-accuracy Pareto scoring"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "position": 23,
+      "name": "homebrew-tap",
+      "codeRepository": "https://github.com/mohan-n-swamy/homebrew-tap",
+      "url": "https://mohan-n-swamy.github.io/repos/homebrew-tap/",
+      "description": "Homebrew tap formulas for rigor, turiya-skills, coding-control-tower, and AI engineering CLI tools"
+    }
+  ]
+}

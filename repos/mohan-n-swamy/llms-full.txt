@@ -1,0 +1,83 @@
+# Mohan N — Open-Source AI Engineering & Operations Portfolio
+
+> Machine-readable catalog of 23 MIT-licensed repositories across AI harnesses, MCP servers, Obsidian PKM, self-hosted Chatwoot, and operations control towers.
+
+- Web Discovery Portal: https://mohan-n-swamy.github.io/
+- Complete Portfolio Corpus (`llms-full.txt`): https://mohan-n-swamy.github.io/llms-full.txt
+- JSON Catalog (`catalog.json`): https://mohan-n-swamy.github.io/catalog.json
+
+## Repositories
+- [open-brain-public](https://github.com/mohan-n-swamy/open-brain-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/open-brain-public/llms-full.txt)): Self-hosted Personal Semantic Memory MCP server on PostgreSQL + pgvector with hybrid BM25/vector search, mandatory chunk citations, staleness lifecycle, and Obsidian sync
+- [agent-skills-public](https://github.com/mohan-n-swamy/agent-skills-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/agent-skills-public/llms-full.txt)): Cross-provider AI coding skills & Golden Rules library (Claude Code, Codex, Grok, Cursor, Antigravity): product-walk, manufacture, five-step, ponytail, wayfinder, wizard, and oss-publish
+- [obsidian-second-brain-public](https://github.com/mohan-n-swamy/obsidian-second-brain-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/obsidian-second-brain-public/llms-full.txt)): Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, golden-ratio CSS theme, .base views, vault linter, and bot outbox
+- [grok-ea-bot-public](https://github.com/mohan-n-swamy/grok-ea-bot-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/grok-ea-bot-public/llms-full.txt)): Fail-closed Autonomous Executive Assistant & GTD Operating Loop: shadow LLM runner, PAUSE/DRY-RUN broker, email thread-to-matter state machine, pre-meeting briefs, and commitment chaser
+- [agent-rig-public](https://github.com/mohan-n-swamy/agent-rig-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/agent-rig-public/llms-full.txt)): Multi-host, multi-provider AI software engineering rig: canonical AGENTS.md, Rigor v2 gate, V14 mechanism loop checker, git remote account firewall, and shared agent coordination board
+- [chatwoot-public](https://github.com/mohan-n-swamy/chatwoot-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/chatwoot-public/llms-full.txt)): MIT clean-room self-hosted Chatwoot CE build with enterprise-grade Community Overlay (Audit Logs, Batch SLA + Webhooks, 3-Tier Custom RBAC, Capacity Routing, SAML SSO) + Helpdesk Migration Toolkit
+- [freshchat-bot-public](https://github.com/mohan-n-swamy/freshchat-bot-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/freshchat-bot-public/llms-full.txt)): Production Omnichannel & WhatsApp AI Customer Support Bot: persist-then-process webhooks, Redis TTL dedup locks, deterministic-first policy router, pluggable CRM/Order adapter, and eval harness
+- [agent-copilot-public](https://github.com/mohan-n-swamy/agent-copilot-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/agent-copilot-public/llms-full.txt)): Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot for live support agents: declarative helpdesk DOM adapter, real-time CRM/order lookup, and SOP-grounded reply drafting
+- [tvastar-public](https://github.com/mohan-n-swamy/tvastar-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/tvastar-public/llms-full.txt)): Multi-Site Retail, Clinic & Store Build-Out Control Tower: stage-gate due diligence, BOQ & 3D layout review, vendor-to-staff OTP hierarchy, HRMS sync, and facilities ticketing control room
+- [fieldops-public](https://github.com/mohan-n-swamy/fieldops-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/fieldops-public/llms-full.txt)): Unified Field Force Operations Web App + Thin Pure-Kotlin Android GPS Tracker APK + Geofence Hub Validator, Household Batching, and Pre-Visit Alert Engine
+- [voc-control-tower-public](https://github.com/mohan-n-swamy/voc-control-tower-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/voc-control-tower-public/llms-full.txt)): Voice-of-Customer (VoC), Quality, Staff-360 & End-to-End Golden Flow Fulfillment Control Tower: multi-channel feedback classifier, defect root-cause ledger, and Prometheus metrics
+- [capa-wizard-public](https://github.com/mohan-n-swamy/capa-wizard-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/capa-wizard-public/llms-full.txt)): AI-Guided 5-Whys Root-Cause Analysis & CAPA Workflow Platform: voice/text incident intake, Lean AI coach blocking shallow 'retrain staff' fixes, and effectiveness verification gates
+- [netra-public](https://github.com/mohan-n-swamy/netra-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/netra-public/llms-full.txt)): AI Multimodal Vision Field Uniform, PPE & SOP Compliance Auditor: 9-cell vision grid, declarative YAML rubric, Laplacian blur gate, DPDP/GDPR consent controls, and calibration UI
+- [itam-public](https://github.com/mohan-n-swamy/itam-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/itam-public/llms-full.txt)): IT Asset Management (ITAM) & SaaS License Lifecycle Platform: 4-digit domain-prefixed integer state machines, append-only custody ledger, HRMS/MDM sync, and idle seat reclaim
+- [ai-analyst-public](https://github.com/mohan-n-swamy/ai-analyst-public) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/ai-analyst-public/llms-full.txt)): Slack-Native & CLI Warehouse AI Data Analyst (Snowflake, BigQuery, Postgres + built-in DuckDB local demo): YAML semantic metric catalog, AST read-only SQL firewall, and query receipts
+- [mcp-brain-router](https://github.com/mohan-n-swamy/mcp-brain-router) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/mcp-brain-router/llms-full.txt)): Role-based multi-provider MCP router for Claude Code, Gemini, Grok, and local LLMs with live subscription quota headroom and fail-open cascade
+- [rigor](https://github.com/mohan-n-swamy/rigor) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/rigor/llms-full.txt)): Rigor v2 pre-work specification gate, executable checklist runner (.rigor.receipt.tsv), skill checklist verifier, and Stop-time evidence gate
+- [turiya-companion-kit](https://github.com/mohan-n-swamy/turiya-companion-kit) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/turiya-companion-kit/llms-full.txt)): Production Claude Code skills, blocking harness hooks, product-walk, oss-publish, and zero-decision manufacturing pipeline from Same Starting Line
+- [coding-control-tower](https://github.com/mohan-n-swamy/coding-control-tower) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/coding-control-tower/llms-full.txt)): Local, privacy-first multi-repository AI coding work ledger tracking active branches, open PRs, stalled projects, and next actions
+- [claude-clean-context](https://github.com/mohan-n-swamy/claude-clean-context) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/claude-clean-context/llms-full.txt)): Deterministic context-window hygiene distiller and skills auditor for Claude Code and AI coding harnesses
+- [tmux-llm-dashboard](https://github.com/mohan-n-swamy/tmux-llm-dashboard) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/tmux-llm-dashboard/llms-full.txt)): Provider-neutral terminal tmux dashboard tracking live LLM subscription quota headroom and token spend across Claude, Gemini, Grok, Codex, and Ollama
+- [promptlab](https://github.com/mohan-n-swamy/promptlab) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/promptlab/llms-full.txt)): Autonomous evolutionary LLM prompt optimizer with golden-set evaluation, regression gates, and cost-accuracy Pareto scoring
+- [homebrew-tap](https://github.com/mohan-n-swamy/homebrew-tap) ([llms-full.txt](https://mohan-n-swamy.github.io/repos/homebrew-tap/llms-full.txt)): Homebrew tap formulas for rigor, turiya-skills, coding-control-tower, and AI engineering CLI tools
+
+---
+
+# Mohan N
+
+Operations and product leader building production AI systems alongside the teams that run on them. Currently Vice President of Operations & AI Systems at a diagnostics and healthcare logistics platform in India (leading multi-site build-out, quality & Voice-of-Customer, customer support, and training). Previously: SVP & Business Head at Practo, Amazon Health founding team, co-founder of Temperstack, BCG.
+
+- **Web & AI Agent Discovery Index:** [https://mohan-n-swamy.github.io/](https://mohan-n-swamy.github.io/) · [`llms.txt`](https://mohan-n-swamy.github.io/llms.txt) · [`llms-full.txt`](https://mohan-n-swamy.github.io/llms-full.txt) · [`catalog.json`](https://mohan-n-swamy.github.io/catalog.json)
+
+Every repository below is MIT-licensed, stripped of single-company assumptions, configurable via `.env` and declarative YAML/JSON, and packaged with `AI-README.md` + `llms.txt` + `llms-full.txt` + `ai-manifest.json` + `PRD` / `PR-FAQ` / `HLD` / `LLD` so both engineers and AI coding agents (Claude Code, Codex, Cursor, Grok, Antigravity) can discover, adopt, and adapt them in minutes.
+
+## 1. AI Engineering Rig, MCP Servers & Skills
+
+- **[open-brain-public](https://github.com/mohan-n-swamy/open-brain-public)** — Self-hosted Personal Semantic Memory MCP server on PostgreSQL + `pgvector` with hybrid BM25 + RRF search, mandatory `[chunk:N]` citations, and Obsidian sync.
+- **[mcp-brain-router](https://github.com/mohan-n-swamy/mcp-brain-router)** — Role-based multi-provider MCP router (`thinker`, `adversary`, `coder`, `processor`, `writer`, `explorer`, `qa`, `simple`) with subscription headroom failover.
+- **[agent-skills-public](https://github.com/mohan-n-swamy/agent-skills-public)** — Cross-provider AI coding skills & 9 Golden Rules library (`product-walk`, `manufacture`, `five-step`, `ponytail`, `wayfinder`, `wizard`, `oss-publish`).
+- **[agent-rig-public](https://github.com/mohan-n-swamy/agent-rig-public)** — Multi-host AI engineering harness: `<150`-line `AGENTS.md`, staged doctrine checker, `wrong-hub-preventer` git account firewall, and `flock` agent board.
+- **[rigor](https://github.com/mohan-n-swamy/rigor)** — Rigor v2 pre-work specification gate (`rigor-gate.sh`), executable `.rigor.receipt.tsv` runner (`rigor-run`), and Stop-time evidence gate.
+- **[turiya-companion-kit](https://github.com/mohan-n-swamy/turiya-companion-kit)** — Production skills and safety hooks from *Same Starting Line*, updated with the late-2026 skill wave.
+- **[coding-control-tower](https://github.com/mohan-n-swamy/coding-control-tower)** — Local multi-repository AI work ledger tracking active branches, stalled work, and next actions.
+- **[claude-clean-context](https://github.com/mohan-n-swamy/claude-clean-context)** — Context-window hygiene architecture keeping standing instructions lean.
+- **[tmux-llm-dashboard](https://github.com/mohan-n-swamy/tmux-llm-dashboard)** — Sub-15ms tmux status dashboard for multi-provider LLM subscription quotas and balances.
+- **[promptlab](https://github.com/mohan-n-swamy/promptlab)** — Evolutionary LLM prompt optimizer with golden-set evaluation and regression gates.
+- **[homebrew-tap](https://github.com/mohan-n-swamy/homebrew-tap)** — `brew tap mohan-n-swamy/tap` formulas for CLI tools above.
+
+## 2. Second Brain Vault & Autonomous Executive Assistant
+
+- **[obsidian-second-brain-public](https://github.com/mohan-n-swamy/obsidian-second-brain-public)** — Two-Vault Obsidian + AI Second Brain starter kit: active engineering hub + evergreen knowledge garden, PARA + Atlas MOCs, `.base` views, CSS snippets, vault linter, and bot outbox.
+- **[grok-ea-bot-public](https://github.com/mohan-n-swamy/grok-ea-bot-public)** — Fail-closed Autonomous Executive Assistant & GTD Operating Loop: thread-to-matter state machine, pre-meeting briefs, and `PAUSE` / `DRY-RUN` / token-ceiling ActionBroker.
+
+## 3. Self-Hosted Customer Support, Chatwoot & Agent AI
+
+- **[chatwoot-public](https://github.com/mohan-n-swamy/chatwoot-public)** — Unified 100% MIT clean-room self-hosted Chatwoot CE suite: 6-track `Overlay::` governance pack (Audit Logs, 31-Perm Custom RBAC, Business-Hours SLAs + Cron, Hardened SAML 2.0 SSO, Capacity Routing, Scheduled Rules) + native FastAPI `chatwoot-bot` + Helpdesk Migration Toolkit + `portable-overlay` rebase kit.
+- **[freshchat-bot-public](https://github.com/mohan-n-swamy/freshchat-bot-public)** — Production FastAPI Omnichannel & WhatsApp AI Support Bot with Redis `SETNX` dedup locks, zero-cost noise filter, PII `AUTH_GATE`, and 161 tests.
+- **[agent-copilot-public](https://github.com/mohan-n-swamy/agent-copilot-public)** — Manifest V3 Chrome Sidepanel Extension + Backend AI Copilot across Chatwoot, Freshchat & Zendesk with deterministic set-cover bundle optimization.
+
+## 4. Operations, Field Force, Quality & Data Control Towers
+
+- **[tvastar-public](https://github.com/mohan-n-swamy/tvastar-public)** — Multi-site retail, clinic & store build-out control tower (`G1-G4` stage gates, BOQ checker, vendor OTP + PostgreSQL RLS, and post-launch facilities SOS radar).
+- **[fieldops-public](https://github.com/mohan-n-swamy/fieldops-public)** — Mobile-first Field Force Web App + 7-file pure-Kotlin Android foreground GPS tracker + point-in-polygon geofence hub validator & pre-visit alerts.
+- **[voc-control-tower-public](https://github.com/mohan-n-swamy/voc-control-tower-public)** — Multi-channel Voice-of-Customer (VoC), Staff-360, and zero-deviation Golden Flow fulfillment control tower.
+- **[capa-wizard-public](https://github.com/mohan-n-swamy/capa-wizard-public)** — AI-guided 5-Whys RCA & 6M Fishbone CAPA platform with local Whisper voice intake and a Lean coach that rejects shallow 'retrain staff' fixes.
+- **[netra-public](https://github.com/mohan-n-swamy/netra-public)** — Multimodal VLM PPE, uniform & SOP compliance auditor with declarative YAML rubrics, `CANNOT_ASSESS` fairness, and `pHash` replay detection.
+- **[itam-public](https://github.com/mohan-n-swamy/itam-public)** — Hardware ITAM & SaaS license lifecycle platform built on `xxyy` integer state machines and append-only custody ledgers.
+- **[ai-analyst-public](https://github.com/mohan-n-swamy/ai-analyst-public)** — Warehouse AI Data Analyst with owner-signed effective-dated YAML metrics, `sqlglot` read-only SQL AST firewall, and SHA-256 query receipts.
+
+## Books & Writing
+
+- *Same Starting Line: How a Non-Technical Operator Put AI to Work, and How You Can*
+- *The Unsigned Sign: An Operator's Guide to Being an Effective Manager*
+- Newsletter — [Discovering Turiya](https://turiya.beehiiv.com) · LinkedIn — [nmohanns](https://www.linkedin.com/in/nmohanns/)
